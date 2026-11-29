@@ -6,6 +6,7 @@ import { LOCALES, localizedPath } from "@/i18n/config";
 import {
   NOINDEX_PATHS,
   PRIVATE_PATHS,
+  PT_ONLY_PAGES,
   PUBLIC_PAGES,
   ROBOTS_DISALLOW,
   TEST_MENU_SLUGS,
@@ -100,7 +101,10 @@ describe("sitemap.xml", () => {
   });
 
   it("lists only the public pages, in every language, and the menus", async () => {
-    const publicPaths = PUBLIC_PAGES.flatMap((p) => LOCALES.map((l) => localizedPath(l, p.path)));
+    const publicPaths = [
+      ...PUBLIC_PAGES.flatMap((p) => LOCALES.map((l) => localizedPath(l, p.path))),
+      ...PT_ONLY_PAGES.map((p) => p.path),
+    ];
     for (const entry of await sitemap()) {
       const path = new URL(entry.url).pathname;
       expect(publicPaths.includes(path) || /^\/m\/[^/]+$/.test(path), path).toBe(true);
@@ -197,9 +201,10 @@ describe("sitemap.xml", () => {
     vi.spyOn(console, "warn").mockImplementation(() => {});
     findMany.mockRejectedValue(new Error("db down"));
     const entries = await sitemap();
-    expect(entries.map((e) => e.url)).toEqual(
-      PUBLIC_PAGES.flatMap((p) => LOCALES.map((l) => `${BASE}${localizedPath(l, p.path)}`)),
-    );
+    expect(entries.map((e) => e.url)).toEqual([
+      ...PUBLIC_PAGES.flatMap((p) => LOCALES.map((l) => `${BASE}${localizedPath(l, p.path)}`)),
+      ...PT_ONLY_PAGES.map((p) => `${BASE}${p.path}`),
+    ]);
   });
 });
 

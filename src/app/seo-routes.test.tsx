@@ -4,7 +4,7 @@ import { fileURLToPath } from "node:url";
 import type { Metadata } from "next";
 import { beforeEach, describe, expect, it, vi } from "vitest";
 import { localizedPath, type Locale } from "@/i18n/config";
-import { NOINDEX_PATHS, PRIVATE_PATHS, PUBLIC_PAGES, type MenuRestaurant } from "@/lib/seo";
+import { NOINDEX_PATHS, PRIVATE_PATHS, PT_ONLY_PAGES, PUBLIC_PAGES, type MenuRestaurant } from "@/lib/seo";
 
 // Route modules are imported for their metadata only; everything that needs
 // a request, a database or the Next compiler is replaced.
@@ -82,7 +82,7 @@ describe("every page is classified", () => {
   // translate; locale-routes.test.tsx checks that set in detail.
   it.each(routes)("%s is public (in the sitemap) or private (noindex)", (route) => {
     // /m/[slug]/print and /m/[slug]/qr are noindex sheets of the menu (their own tests below).
-    const known = [...PUBLIC_PAGES.map((p) => p.path), ...PRIVATE_PATHS, "/m/[slug]", "/m/[slug]/print", "/m/[slug]/qr"] as string[];
+    const known = [...PUBLIC_PAGES.map((p) => p.path), ...PT_ONLY_PAGES.map((p) => p.path), ...PRIVATE_PATHS, "/m/[slug]", "/m/[slug]/print", "/m/[slug]/qr"] as string[];
     const unprefixed = route.startsWith("/[locale]") ? route.slice("/[locale]".length) || "/" : route;
     // A page nested under a private path (/dashboard/cardapio) inherits its
     // noindex layout, so it counts as private too.
