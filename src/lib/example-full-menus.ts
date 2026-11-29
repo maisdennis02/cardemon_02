@@ -52,7 +52,8 @@ const theme = (slug: string, color: string, background: MenuTheme["background"])
 // person (2026-11-15): a beach kiosk like the places he walks into, filled up
 // to the free plan's limit so it shows everything a free menu can hold. It is
 // an example like the others — labelled, noindex, cart in demo mode — and the
-// landing does not link to it.
+// Portuguese landing links to it under the customers, as the built example
+// (src/lib/landing-showcase.ts, since 2026-11-29).
 export const VISIT_DEMO_MENU: { slug: string; name: string; menu: Menu; theme: MenuTheme } = {
   slug: "quiosque-beira-mar",
   name: "Quiosque Beira-Mar",
