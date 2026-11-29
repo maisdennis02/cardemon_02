@@ -493,6 +493,32 @@ function Examples({ t, showcase }: { t: Dictionary; showcase: LandingShowcase })
             </li>
           ))}
         </ul>
+        {showcase.builtExample && (
+          <div className="lp-reveal mx-auto mt-16 max-w-3xl text-center">
+            <h3 className="mb-6 text-xl font-bold tracking-tight text-[color:var(--color-navy)] sm:text-2xl">
+              {showcase.builtExample.heading}
+            </h3>
+            <Link
+              href={`/m/${showcase.builtExample.slug}`}
+              target="_blank"
+              rel="noopener noreferrer"
+              className="card flex flex-col items-center gap-4 rounded-3xl text-center transition duration-300 hover:-translate-y-1 hover:border-[color:var(--color-brand)]/50 hover:shadow-xl sm:flex-row sm:gap-6 sm:text-left"
+            >
+              <div className="flex flex-1 flex-col gap-2">
+                <div className="text-base font-bold text-[color:var(--color-navy)]">
+                  {showcase.builtExample.restaurant}
+                </div>
+                <div className="text-[11px] font-bold uppercase tracking-[0.14em] text-gray-500">
+                  {showcase.builtExample.label}
+                </div>
+                <p className="text-sm leading-relaxed text-gray-600">{showcase.builtExample.line}</p>
+              </div>
+              <span className="shrink-0 text-sm font-bold text-[color:var(--color-brand)]">
+                {showcase.builtExample.cta} →
+              </span>
+            </Link>
+          </div>
+        )}
       </div>
     </section>
   );

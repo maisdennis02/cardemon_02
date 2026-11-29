@@ -70,11 +70,25 @@ describe("the Portuguese landing", () => {
     expect(current).toEqual(JSON.parse(readFileSync(FIXTURE, "utf8")));
   });
 
-  it("still shows its three customers, and links its example from the hero only", async () => {
+  it("still shows its three customers, then one built example under its own heading", async () => {
     const { text, links, images } = visible(await renderLanding("pt-BR"));
-    expect(menuSlugs(links)).toEqual(["seu-restaurante", "art-sabor-sushi", "barraca-da-sonia", "cavalo-marinho"]);
-    expect(text).toContain("Restaurantes que já usam o menulala");
-    expect(text).not.toContain(ptBR.menu.exampleLabel);
+    expect(menuSlugs(links)).toEqual([
+      "seu-restaurante",
+      "art-sabor-sushi",
+      "barraca-da-sonia",
+      "cavalo-marinho",
+      "quiosque-beira-mar",
+    ]);
+    for (const slug of menuSlugs(links)) expect(isKnownMenuSlug(slug), slug).toBe(true);
+    // The example comes after the customers' heading AND after its own, and says what it is.
+    const customers = text.indexOf("Restaurantes que já usam o menulala");
+    const ownHeading = text.indexOf("E o cardápio montado, como fica?");
+    const example = text.indexOf("Quiosque Beira-Mar");
+    expect(customers).toBeGreaterThan(-1);
+    expect(ownHeading).toBeGreaterThan(text.indexOf("Roger Almeida"));
+    expect(example).toBeGreaterThan(ownHeading);
+    expect(text.split(ptBR.menu.exampleLabel).length - 1).toBe(1);
+    expect(text).toContain("Não é um restaurante de verdade.");
     expect(images.filter((i) => i.startsWith("/mockup/"))).toEqual([
       "/mockup/brazil/01.webp",
       "/mockup/brazil/02.webp",

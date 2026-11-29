@@ -4,7 +4,9 @@
 // the same in every language, and a dictionary forces every locale to carry
 // every key:
 //
-//  - Portuguese shows three customers, each with what they said;
+//  - Portuguese shows three customers, each with what they said. All three
+//    are photo menus, so a strip BELOW the cards (`builtExample`, under its
+//    own heading, outside the customers' one) links to a built menu we made;
 //  - English and Spanish have no customer who speaks the visitor's language,
 //    so they show two example menus in that language (src/lib/example-menus.ts)
 //    labelled as examples, plus one real restaurant labelled as real.
@@ -28,7 +30,15 @@ export type ShowcaseCard =
   | (CardBase & { kind: "customer"; quote: string; person: string })
   | (CardBase & { kind: "example" | "real"; line: string });
 
-export type LandingShowcase = { heading: string; cards: readonly ShowcaseCard[] };
+// A built (typed, not photographed) example menu shown under the cards, with
+// its own heading so it is never read as one of the customers above it.
+export type BuiltExample = CardBase & { heading: string; line: string; cta: string };
+
+export type LandingShowcase = {
+  heading: string;
+  cards: readonly ShowcaseCard[];
+  builtExample?: BuiltExample;
+};
 
 export const LANDING_SHOWCASE: Record<Locale, LandingShowcase> = {
   "pt-BR": {
@@ -61,6 +71,14 @@ export const LANDING_SHOWCASE: Record<Locale, LandingShowcase> = {
         person: "Roger Almeida",
       },
     ],
+    builtExample: {
+      heading: "E o cardápio montado, como fica?",
+      slug: "quiosque-beira-mar",
+      restaurant: "Quiosque Beira-Mar",
+      label: "Cardápio de exemplo",
+      line: "Um exemplo feito por nós, sem foto de cardápio: itens com preço, adicionais e pedido pelo WhatsApp. Não é um restaurante de verdade.",
+      cta: "Abrir o exemplo",
+    },
   },
   en: {
     heading: "See it working",
