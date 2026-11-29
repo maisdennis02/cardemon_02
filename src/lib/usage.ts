@@ -1,6 +1,7 @@
 import { prisma } from "@/lib/prisma";
 import { countMenuEvents, type MenuEventCount } from "@/lib/menu-view-counts";
 import { isTestEmail, maskEmail } from "@/lib/admin";
+import { loadDeletedAccounts, type DeletedAccount } from "@/lib/account-deletions";
 import { isPro } from "@/lib/pricing";
 import { effectiveMode, isPublished, publishedItemCount, type MenuMode } from "@/lib/menu";
 
@@ -60,6 +61,8 @@ export type Usage = {
   };
   /** Most opened first. */
   restaurants: UsageRestaurant[];
+  /** Accounts their owners deleted in the window, newest first (no longer in `restaurants`). */
+  deleted: DeletedAccount[];
 };
 
 /** One restaurant as the database gives it, already joined. */
@@ -82,6 +85,7 @@ export function buildUsage(
   rows: UsageRow[],
   events: MenuEventCount[],
   window: { days: number; from: Date; to: Date },
+  deleted: DeletedAccount[] = [],
 ): Usage {
   const byRestaurant = new Map<string, MenuEventCount[]>();
   for (const e of events) byRestaurant.set(e.restaurantId, [...(byRestaurant.get(e.restaurantId) ?? []), e]);
@@ -130,6 +134,7 @@ export function buildUsage(
       testRestaurants: restaurants.length - counted.length,
     },
     restaurants,
+    deleted,
   };
 }
 
@@ -164,5 +169,5 @@ export async function loadUsage(days: number): Promise<Usage> {
     ownerProExpiresAt: r.owner.proExpiresAt,
   }));
 
-  return buildUsage(rows, events, { days, from, to });
+  return buildUsage(rows, events, { days, from, to }, await loadDeletedAccounts(from));
 }
