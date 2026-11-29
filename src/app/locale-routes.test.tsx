@@ -22,7 +22,7 @@ import {
   currencyForLocale,
   pricesFor,
 } from "@/lib/pricing";
-import { NOINDEX_PATHS, PUBLIC_PAGES } from "@/lib/seo";
+import { NOINDEX_PATHS, PUBLIC_PAGES, isPtOnlyPage } from "@/lib/seo";
 
 // One URL per language for every public page: English un-prefixed (served by
 // (main), which negotiates the language), Portuguese and Spanish under
@@ -250,7 +250,10 @@ describe.each(PREFIXED_LOCALES)("pages under /%s", (locale) => {
     for (const href of links) {
       const insideLocale = href === `/${locale}` || href.startsWith(`/${locale}/`);
       // Pages that exist at one URL only: sign-in screens and public menus.
-      const singleUrl = (NOINDEX_PATHS as readonly string[]).includes(href) || href.startsWith("/m/");
+      // Pages that exist at one URL only: sign-in screens, public menus and
+      // the Portuguese-only articles.
+      const singleUrl =
+        (NOINDEX_PATHS as readonly string[]).includes(href) || href.startsWith("/m/") || isPtOnlyPage(href);
       expect(insideLocale || singleUrl, `${href} on /${locale}${path}`).toBe(true);
     }
     // In particular, never a link to the un-prefixed twin of a public page.
@@ -296,7 +299,8 @@ describe("the un-prefixed pages keep un-prefixed links", () => {
     const layout = (await import("./(main)/layout")).default;
     const html = renderToStaticMarkup(await layout({ children: null }));
     expect(html).toContain('<html lang="pt-BR"');
-    expect(internalLinks(html)).toEqual(["/privacy", "/terms"]);
+    // Portuguese also links the Portuguese-only comparison article.
+    expect(internalLinks(html)).toEqual(["/cardapio-digital-gratis", "/privacy", "/terms"]);
   });
 });
 

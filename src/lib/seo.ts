@@ -39,6 +39,20 @@ export const PUBLIC_PAGES = [
   { path: "/terms", lastModified: "2026-08-27" },
 ] as const;
 
+// Articles written for one market only, in its language, at ONE URL with no
+// translations and no hreflang: a comparison of Brazilian menu products means
+// nothing in English or Spanish. They are served by src/app/(artigos), whose
+// root layout renders pt-BR (static, no negotiation), and listed in the
+// sitemap without alternates. Same `lastModified` rule as PUBLIC_PAGES: the
+// date printed on the page ("Conferido em …"), which the page's test checks.
+export const PT_ONLY_PAGES = [
+  { path: "/cardapio-digital-gratis", lastModified: "2026-11-29" },
+] as const;
+
+export function isPtOnlyPage(href: string): boolean {
+  return (PT_ONLY_PAGES as readonly { path: string }[]).some((p) => p.path === href);
+}
+
 // Keeping a page out of Google takes one of two tools, and they do not mix:
 //
 // - `noindex` in the page's own metadata — for pages that OPEN without a

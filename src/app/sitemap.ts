@@ -4,7 +4,7 @@ import { Prisma } from "@/generated/prisma/client";
 import { prisma } from "@/lib/prisma";
 import { siteUrl } from "@/lib/site";
 import { LOCALES, localizedPath } from "@/i18n/config";
-import { PUBLIC_PAGES, isTestMenu, languageAlternates } from "@/lib/seo";
+import { PT_ONLY_PAGES, PUBLIC_PAGES, isTestMenu, languageAlternates } from "@/lib/seo";
 import { isPublished, publishedItemCount } from "@/lib/menu";
 import { isReservedSlug } from "@/lib/example-menus";
 
@@ -32,12 +32,18 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
     }));
   });
 
+  // Portuguese-only articles: one URL each, no translations to declare.
+  const ptOnlyEntries: MetadataRoute.Sitemap = PT_ONLY_PAGES.map((page) => ({
+    url: `${base}${page.path}`,
+    lastModified: page.lastModified,
+  }));
+
   const menuEntries: MetadataRoute.Sitemap = (await listedMenus()).map((r) => ({
     url: `${base}/m/${r.slug}`,
     lastModified: r.lastModified,
   }));
 
-  return [...staticEntries, ...menuEntries];
+  return [...staticEntries, ...ptOnlyEntries, ...menuEntries];
 }
 
 // Menus worth indexing: the ones whose page is indexable — published photos

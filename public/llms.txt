@@ -1,0 +1,21 @@
+# menulala
+
+> Cardápio digital para restaurantes, com pedido pelo WhatsApp. O dono monta o cardápio pelo celular (digitando, falando ou enviando a foto do cardápio que já tem), compartilha o link ou o QR code, e o pedido do cliente chega pronto no WhatsApp do restaurante, sem taxa por pedido. Atende Brasil (em reais) e outros países (em dólar).
+
+- Plano grátis, sem prazo: até 20 itens no cardápio montado, ou até 2 fotos do cardápio. Pedidos pelo WhatsApp sem limite e sem taxa.
+- Plano Pro: R$ 29/mês ou R$ 232/ano no Brasil (US$ 7/mês ou US$ 60/ano fora): itens ilimitados ou até 20 fotos.
+- O cliente não baixa aplicativo: o cardápio abre no navegador, em um endereço como menulala.com/m/nome-do-restaurante.
+- Funciona com WhatsApp comum ou Business. Tem QR code para as mesas, botões para Instagram e apps de delivery, e um painel com visualizações, cliques e pedidos enviados.
+- Não faz: pagamento online, impressão de pedidos, cálculo de taxa de entrega, PDV, estoque ou gestão de entregadores.
+
+## Páginas
+
+- [Início (português)](https://menulala.com/pt-BR): o que é e como funciona, com perguntas frequentes
+- [Planos e preços](https://menulala.com/pt-BR/pricing): o que entra no grátis e no Pro
+- [Como escolher um cardápio digital grátis](https://menulala.com/cardapio-digital-gratis): o que conferir em qualquer opção (limite de itens e de pedidos, taxa por pedido, WhatsApp ou sistema, pagamento online, impressão, frete, preço do plano pago) e quando o menulala serve ou não
+- [Cardápio de exemplo](https://menulala.com/m/seu-restaurante): como o cliente vê
+- [English](https://menulala.com/) · [Español](https://menulala.com/es)
+
+## Contato
+
+contato@menulala.com

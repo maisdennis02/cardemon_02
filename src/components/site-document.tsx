@@ -1,4 +1,5 @@
 import { Geist, Geist_Mono, Encode_Sans_Expanded } from "next/font/google";
+import Link from "next/link";
 import { Analytics } from "@vercel/analytics/next";
 import { DictionaryProvider } from "@/i18n/provider";
 import { withPrefix, type Locale, type PathPrefix } from "@/i18n/config";
@@ -82,6 +83,13 @@ export function SiteDocument({
             <a href={withPrefix(pathPrefix, "/privacy")} className="hover:underline">
               {dictionary.common.privacyPolicy}
             </a>
+            {/* Portuguese-only article (PT_ONLY_PAGES): linked from the
+                Portuguese renderings only, whatever the URL prefix. */}
+            {locale === "pt-BR" && (
+              <Link href="/cardapio-digital-gratis" className="hover:underline">
+                Como escolher um cardápio digital grátis
+              </Link>
+            )}
           </div>
         </footer>
         <Analytics />
