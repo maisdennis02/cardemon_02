@@ -6,7 +6,7 @@ import en from "@/i18n/dictionaries/en";
 import ptBR from "@/i18n/dictionaries/pt-BR";
 import { DictionaryProvider } from "@/i18n/provider";
 import { menuJsonLd, publicMenu, type Menu, type MenuTheme } from "@/lib/menu";
-import { BuiltMenu } from "./built-menu";
+import { BuiltMenu, BuiltMenuHeader } from "./built-menu";
 import { OrderableItem, OrderableMenu } from "./order/orderable-menu";
 
 // The text menu's layout (2026-10-22): each item is a card that reads name,
@@ -79,6 +79,17 @@ function readsTopToBottom(li: string, ...parts: string[]) {
   expect(positions, `${parts.join(" → ")} in ${li}`).toEqual([...positions].sort((a, b) => a - b));
   expect(positions.every((p) => p >= 0), li).toBe(true);
 }
+
+// 2026-11-08: a long word in the name ("Hamburgueriadobairro") wraps instead
+// of pushing the page sideways on a 360 px phone, poster size included.
+describe("restaurant name", () => {
+  it("breaks long words", () => {
+    const h1 = renderToStaticMarkup(
+      <BuiltMenuHeader name="Hamburgueriadobairro" theme={{ color: "#c8102e", headerStyle: "band", style: "poster" }} />,
+    ).match(/<h1[^>]*>/)?.[0] ?? "";
+    expect(h1).toMatch(/class="[^"]*break-words/);
+  });
+});
 
 describe("item card", () => {
   it("reads name, then description, then price on the static page", () => {
@@ -160,7 +171,7 @@ describe("an item already in the order", () => {
     expect(li).toContain(">+<");
     // The control sits on the price line, inside the card's padding, with
     // room between the buttons and the number.
-    expect(li).toMatch(/class="absolute bottom-3 right-4"/);
+    expect(li).toMatch(/class="absolute bottom-2 right-4"/);
     expect(li).toMatch(/class="flex items-center justify-end gap-4"/);
     // And the price line keeps its width clear of the control.
     expect(li).toMatch(/w-\[7\.5rem\]/);
@@ -243,7 +254,10 @@ describe("item photos (2026-10-25)", () => {
     const li = listItem(renderOrdering(withPhotos), 1);
     expect(li).toContain('aria-haspopup="dialog"');
     // The "+" is its own button now, in the spot the ± control takes.
-    expect(li).toMatch(/<button[^>]*aria-label="Add Batata frita to the order"[^>]*class="absolute [^"]*bottom-3 right-4/);
+    expect(li).toMatch(/<button[^>]*aria-label="Add Batata frita to the order"[^>]*class="absolute [^"]*bottom-2 right-4/);
+    // 2026-11-08 (review of PR #9): the price line keeps one height whether
+    // the item is in the order or not, so adding never moves the list.
+    expect(li).toContain("min-h-[2em]");
   });
 
   // Review of 2026-10-25: next to a photo the text column is ~186 px on a
@@ -385,6 +399,17 @@ describe("visual of 2026-11-06", () => {
     expect((texture.match(/Tony&#x27;s Lanches/g) ?? []).length).toBeGreaterThanOrEqual(3);
   });
 
+  // 2026-11-08: the name lives in an attribute the stylesheet draws, so the
+  // page's text says the restaurant's name once, not ~28 times (SEO noise).
+  it("keeps the texture out of the page's text", () => {
+    const html = render({ headerStyle: "band" });
+    const texture = html.match(/<div[^>]*class="menu-texture[^"]*"[^>]*>[\s\S]*?<\/div><\/div>/)?.[0] ?? "";
+    expect(texture).not.toMatch(/>[^<]*Tony/);
+    expect(texture).toMatch(/data-text="[^"]*Tony&#x27;s Lanches/);
+    const css = readFileSync(join(__dirname, "built-menu.css"), "utf8");
+    expect(css).toMatch(/\.menu-texture \[data-text\]::before\s*\{\s*content:\s*attr\(data-text\)/);
+  });
+
   it("draws no texture on the simple header", () => {
     expect(render({ headerStyle: "centered" })).not.toContain("menu-texture");
   });
@@ -450,7 +475,7 @@ describe("visual of 2026-11-06, review fixes", () => {
 
   it("repeats a short name enough to fill the band", () => {
     const html = renderWith({ headerStyle: "band" }, twoSections, "Nil's");
-    const firstLine = html.match(/class="menu-texture[\s\S]*?<div[^>]*><div[^>]*>([^<]*)</)?.[1] ?? "";
+    const firstLine = html.match(/class="menu-texture[\s\S]*?data-text="([^"]*)"/)?.[1] ?? "";
     expect((firstLine.match(/Nil&#x27;s/g) ?? []).length).toBeGreaterThanOrEqual(12);
   });
 
@@ -462,5 +487,16 @@ describe("visual of 2026-11-06, review fixes", () => {
   it("keeps the white circle of the + on a photo in the poster style", () => {
     const css = readFileSync(join(__dirname, "built-menu.css"), "utf8");
     expect(css).toMatch(/\.menu-poster \.menu-add:not\(\.bg-white\)/);
+  });
+});
+
+// 2026-11-07: on the light style the band is shorter, so more items fit on
+// the first screen; the poster keeps its tall band.
+describe("band height", () => {
+  const band = (style?: "poster") =>
+    renderToStaticMarkup(<BuiltMenuHeader name="Casa" theme={{ color: "#c8102e", headerStyle: "band", style }} />);
+  it("is 96 px on light and 128 px on the poster", () => {
+    expect(band()).toMatch(/class="relative mb-12 h-24"/);
+    expect(band("poster")).toMatch(/class="relative mb-12 h-32"/);
   });
 });

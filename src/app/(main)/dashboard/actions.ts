@@ -27,6 +27,7 @@ import { FREE_IMAGE_LIMIT, PRO_IMAGE_LIMIT, imageLimitFor, isPro } from "@/lib/p
 import { MenuSchema, publishedItemCount, readMenuTheme } from "@/lib/menu";
 import { ADDRESS_MAX, HOURS_MAX, cleanInfoText } from "@/lib/restaurant-info";
 import { photoUrls } from "@/lib/menu-photos";
+import { recordAccountDeletion } from "@/lib/account-deletions";
 import { normalizeWhatsapp } from "@/lib/whatsapp";
 import { parseFeedbackMessage } from "@/lib/feedback";
 import { FEEDBACK_MAX_LENGTH } from "@/lib/feedback-limits";
@@ -427,6 +428,8 @@ export async function deleteAccount(): Promise<void> {
     }
   }
 
+  // Which address went away and how used it was; never blocks the deletion.
+  await recordAccountDeletion(userId);
   await prisma.user.delete({ where: { id: userId } });
   track("account_deleted").catch(() => {});
 

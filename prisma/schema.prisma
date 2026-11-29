@@ -171,3 +171,20 @@ model Feedback {
   @@index([createdAt])
   @@index([answeredAt])
 }
+
+// What is left of an account its owner deleted: the menu address, when it
+// went and how much it had been used — so a deleted menu can be told apart
+// from one that never existed. No e-mail, no name; see src/lib/account-deletions.ts.
+model AccountDeletion {
+  id               String   @id @default(cuid())
+  deletedAt        DateTime @default(now())
+  slug             String?
+  accountCreatedAt DateTime
+  published        Boolean
+  items            Int
+  images           Int
+  views            Int
+  wasPro           Boolean
+
+  @@index([deletedAt])
+}
