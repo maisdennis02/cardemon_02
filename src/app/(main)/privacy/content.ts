@@ -13,7 +13,7 @@ const CONTACT_EMAIL = "contato@menulala.com";
 export const PRIVACY_CONTENT: Record<Locale, LegalContent> = {
   "pt-BR": {
     title: "Política de Privacidade",
-    updated: "Última atualização: 20 de setembro de 2026",
+    updated: "Última atualização: 1º de dezembro de 2026",
     intro:
       "Esta política explica quais dados o menulala coleta, por que coleta e quais são os seus direitos. Ela se aplica ao site menulala.com, ao painel de restaurantes e às páginas públicas de cardápio, em conformidade com a Lei Geral de Proteção de Dados (LGPD, Lei nº 13.709/2018).",
     sections: [
@@ -48,7 +48,7 @@ export const PRIVACY_CONTENT: Record<Locale, LegalContent> = {
       {
         heading: "Com quem compartilhamos",
         paragraphs: [
-          "Usamos operadores que processam dados em nosso nome: Vercel (hospedagem e métricas), Neon (banco de dados), Stripe (pagamentos), Resend (envio de e-mails), PostHog (análise de produto e gravação de sessão, com dados hospedados na União Europeia) e Google Ads (medição de anúncios). Esses provedores podem processar dados em servidores fora do Brasil; a transferência internacional ocorre com salvaguardas contratuais desses provedores. Não vendemos dados pessoais a ninguém.",
+          "Usamos operadores que processam dados em nosso nome: Vercel (hospedagem e métricas), Neon (banco de dados), Stripe (pagamentos), Resend (envio de e-mails), ImprovMX (recebimento dos e-mails enviados a contato@menulala.com), PostHog (análise de produto e gravação de sessão, com dados hospedados na União Europeia) e Google Ads (medição de anúncios). Esses provedores podem processar dados em servidores fora do Brasil; a transferência internacional ocorre com salvaguardas contratuais desses provedores. Não vendemos dados pessoais a ninguém.",
         ],
       },
       {
@@ -61,7 +61,7 @@ export const PRIVACY_CONTENT: Record<Locale, LegalContent> = {
       {
         heading: "Retenção e exclusão",
         paragraphs: [
-          "Mantemos seus dados enquanto sua conta existir. Você pode excluir sua conta a qualquer momento no painel (seção \"Excluir conta\") — isso remove permanentemente sua conta, seu restaurante, as imagens do cardápio e a página pública. Registros de faturamento podem ser retidos pela Stripe conforme obrigações fiscais.",
+          "Mantemos seus dados enquanto sua conta existir. Você pode excluir sua conta a qualquer momento no painel (seção \"Excluir conta\") — isso remove permanentemente sua conta, seu restaurante, as imagens do cardápio e a página pública. Depois da exclusão, guardamos por cerca de 180 dias um registro mínimo, sem seu e-mail nem o nome do restaurante: o endereço que o cardápio tinha (menulala.com/m/...), as datas de cadastro e de exclusão, e contagens de uso (itens, imagens, visualizações e se a conta era Pro). Registros de faturamento podem ser retidos pela Stripe conforme obrigações fiscais.",
         ],
       },
       {
@@ -88,7 +88,7 @@ export const PRIVACY_CONTENT: Record<Locale, LegalContent> = {
   },
   en: {
     title: "Privacy Policy",
-    updated: "Last updated: September 20, 2026",
+    updated: "Last updated: December 1, 2026",
     intro:
       "This policy explains what data menulala collects, why, and what your rights are. It applies to menulala.com, the restaurant dashboard, and public menu pages, and is written to comply with Brazil's data protection law (LGPD, Law 13,709/2018).",
     sections: [
@@ -123,7 +123,7 @@ export const PRIVACY_CONTENT: Record<Locale, LegalContent> = {
       {
         heading: "Who we share data with",
         paragraphs: [
-          "We use processors acting on our behalf: Vercel (hosting and analytics), Neon (database), Stripe (payments), Resend (email delivery), PostHog (product analytics and session replay, hosted in the European Union), and Google Ads (ad measurement). These providers may process data on servers outside Brazil under their contractual safeguards. We never sell personal data.",
+          "We use processors acting on our behalf: Vercel (hosting and analytics), Neon (database), Stripe (payments), Resend (email delivery), ImprovMX (receiving the emails sent to contato@menulala.com), PostHog (product analytics and session replay, hosted in the European Union), and Google Ads (ad measurement). These providers may process data on servers outside Brazil under their contractual safeguards. We never sell personal data.",
         ],
       },
       {
@@ -136,7 +136,7 @@ export const PRIVACY_CONTENT: Record<Locale, LegalContent> = {
       {
         heading: "Retention and deletion",
         paragraphs: [
-          "We keep your data for as long as your account exists. You can delete your account at any time from the dashboard (\"Delete account\" section) — this permanently removes your account, restaurant, menu images, and public page. Billing records may be retained by Stripe for tax purposes.",
+          "We keep your data for as long as your account exists. You can delete your account at any time from the dashboard (\"Delete account\" section) — this permanently removes your account, restaurant, menu images, and public page. After deletion we keep a minimal record for about 180 days, without your email or the restaurant's name: the address the menu had (menulala.com/m/...), the sign-up and deletion dates, and usage counts (items, images, views, and whether the account was Pro). Billing records may be retained by Stripe for tax purposes.",
         ],
       },
       {
@@ -163,7 +163,7 @@ export const PRIVACY_CONTENT: Record<Locale, LegalContent> = {
   },
   es: {
     title: "Política de Privacidad",
-    updated: "Última actualización: 20 de septiembre de 2026",
+    updated: "Última actualización: 1 de diciembre de 2026",
     intro:
       "Esta política explica qué datos recopila menulala, por qué, y cuáles son tus derechos. Se aplica a menulala.com, al panel de restaurantes y a las páginas públicas de menú, y está redactada conforme a la ley brasileña de protección de datos (LGPD, Ley 13.709/2018).",
     sections: [
@@ -198,7 +198,7 @@ export const PRIVACY_CONTENT: Record<Locale, LegalContent> = {
       {
         heading: "Con quién compartimos",
         paragraphs: [
-          "Usamos encargados que procesan datos en nuestro nombre: Vercel (alojamiento y métricas), Neon (base de datos), Stripe (pagos), Resend (envío de correos), PostHog (análisis de producto y grabación de sesión, con datos alojados en la Unión Europea) y Google Ads (medición de anuncios). Estos proveedores pueden procesar datos en servidores fuera de Brasil bajo sus salvaguardas contractuales. Nunca vendemos datos personales.",
+          "Usamos encargados que procesan datos en nuestro nombre: Vercel (alojamiento y métricas), Neon (base de datos), Stripe (pagos), Resend (envío de correos), ImprovMX (recepción de los correos enviados a contato@menulala.com), PostHog (análisis de producto y grabación de sesión, con datos alojados en la Unión Europea) y Google Ads (medición de anuncios). Estos proveedores pueden procesar datos en servidores fuera de Brasil bajo sus salvaguardas contractuales. Nunca vendemos datos personales.",
         ],
       },
       {
@@ -211,7 +211,7 @@ export const PRIVACY_CONTENT: Record<Locale, LegalContent> = {
       {
         heading: "Retención y eliminación",
         paragraphs: [
-          "Conservamos tus datos mientras exista tu cuenta. Puedes eliminar tu cuenta en cualquier momento desde el panel (sección \"Eliminar cuenta\") — esto elimina permanentemente tu cuenta, tu restaurante, las imágenes del menú y la página pública. Stripe puede retener registros de facturación por obligaciones fiscales.",
+          "Conservamos tus datos mientras exista tu cuenta. Puedes eliminar tu cuenta en cualquier momento desde el panel (sección \"Eliminar cuenta\") — esto elimina permanentemente tu cuenta, tu restaurante, las imágenes del menú y la página pública. Después de la eliminación guardamos durante unos 180 días un registro mínimo, sin tu correo ni el nombre del restaurante: la dirección que tenía el menú (menulala.com/m/...), las fechas de registro y de eliminación, y conteos de uso (ítems, imágenes, visualizaciones y si la cuenta era Pro). Stripe puede retener registros de facturación por obligaciones fiscales.",
         ],
       },
       {

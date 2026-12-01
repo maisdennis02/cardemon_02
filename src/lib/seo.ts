@@ -35,8 +35,8 @@ export const OG_IMAGE = {
 export const PUBLIC_PAGES = [
   { path: "/", lastModified: "2026-10-03" },
   { path: "/pricing", lastModified: "2026-10-03" },
-  { path: "/privacy", lastModified: "2026-09-20" },
-  { path: "/terms", lastModified: "2026-08-27" },
+  { path: "/privacy", lastModified: "2026-12-01" },
+  { path: "/terms", lastModified: "2026-12-01" },
 ] as const;
 
 // Articles written for one market only, in its language, at ONE URL with no

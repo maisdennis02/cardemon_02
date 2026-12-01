@@ -12,7 +12,7 @@ const CONTACT_EMAIL = "contato@menulala.com";
 export const TERMS_CONTENT: Record<Locale, LegalContent> = {
   "pt-BR": {
     title: "Termos de Uso",
-    updated: "Última atualização: 27 de agosto de 2026",
+    updated: "Última atualização: 1º de dezembro de 2026",
     intro:
       "Estes termos regem o uso do menulala (menulala.com), um serviço de cardápio digital para restaurantes. Ao criar uma conta, você concorda com eles.",
     sections: [
@@ -56,7 +56,7 @@ export const TERMS_CONTENT: Record<Locale, LegalContent> = {
       {
         heading: "Encerramento",
         paragraphs: [
-          "Você pode excluir sua conta a qualquer momento no painel; isso remove permanentemente seus dados e sua página pública. Podemos encerrar ou suspender contas por violação destes termos, mediante aviso quando possível.",
+          "Você pode excluir sua conta a qualquer momento no painel; isso remove permanentemente seus dados e sua página pública, exceto o registro mínimo de exclusão descrito na Política de Privacidade. Podemos encerrar ou suspender contas por violação destes termos, mediante aviso quando possível.",
         ],
       },
       {
@@ -71,7 +71,7 @@ export const TERMS_CONTENT: Record<Locale, LegalContent> = {
   },
   en: {
     title: "Terms of Service",
-    updated: "Last updated: August 27, 2026",
+    updated: "Last updated: December 1, 2026",
     intro:
       "These terms govern your use of menulala (menulala.com), a digital menu service for restaurants. By creating an account you agree to them.",
     sections: [
@@ -115,7 +115,7 @@ export const TERMS_CONTENT: Record<Locale, LegalContent> = {
       {
         heading: "Termination",
         paragraphs: [
-          "You may delete your account at any time from the dashboard; this permanently removes your data and your public page. We may terminate or suspend accounts for violations of these terms, with notice where feasible.",
+          "You may delete your account at any time from the dashboard; this permanently removes your data and your public page, except for the minimal deletion record described in the Privacy Policy. We may terminate or suspend accounts for violations of these terms, with notice where feasible.",
         ],
       },
       {
@@ -130,7 +130,7 @@ export const TERMS_CONTENT: Record<Locale, LegalContent> = {
   },
   es: {
     title: "Términos de Servicio",
-    updated: "Última actualización: 27 de agosto de 2026",
+    updated: "Última actualización: 1 de diciembre de 2026",
     intro:
       "Estos términos rigen el uso de menulala (menulala.com), un servicio de menú digital para restaurantes. Al crear una cuenta, los aceptas.",
     sections: [
@@ -174,7 +174,7 @@ export const TERMS_CONTENT: Record<Locale, LegalContent> = {
       {
         heading: "Terminación",
         paragraphs: [
-          "Puedes eliminar tu cuenta en cualquier momento desde el panel; esto elimina permanentemente tus datos y tu página pública. Podemos terminar o suspender cuentas por violaciones de estos términos, con aviso cuando sea posible.",
+          "Puedes eliminar tu cuenta en cualquier momento desde el panel; esto elimina permanentemente tus datos y tu página pública, salvo el registro mínimo de eliminación descrito en la Política de Privacidad. Podemos terminar o suspender cuentas por violaciones de estos términos, con aviso cuando sea posible.",
         ],
       },
       {
