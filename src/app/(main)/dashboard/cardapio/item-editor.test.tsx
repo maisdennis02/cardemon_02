@@ -28,6 +28,7 @@ function render(item: MenuItem, opts: { isPro?: boolean; photoCount?: number } =
         onRemove={noop}
         onDone={noop}
         lang="pt-BR"
+        country="BR"
         restaurantId="ckr1"
         isPro={opts.isPro ?? false}
         photoCount={opts.photoCount ?? (item.photo ? 1 : 0)}
@@ -91,12 +92,23 @@ describe("ItemEditor groups", () => {
     options: [{ id: "o1", name: "Grande", priceCents }],
   });
   it("hints to leave the price at 0 only with a paid required group", () => {
-    expect(render({ ...plain, groups: [sizes(500, 1)] })).toContain(e.groupsPriceHint);
+    expect(render({ ...plain, priceCents: 0, groups: [sizes(500, 1)] })).toContain(e.groupsPriceHint);
     expect(render({ ...plain, groups: [sizes(0, 1)] })).not.toContain(e.groupsPriceHint);
     expect(render({ ...plain, groups: [sizes(500, 0)] })).not.toContain(e.groupsPriceHint);
     expect(render(plain)).not.toContain(e.groupsPriceHint);
     // A blank price is "a combinar" and would drop the option prices: say 0, not blank.
     expect(e.groupsPriceHint).toContain("não em branco");
+  });
+  // The recording of 2026-12-02: R$ 19,99 on the item AND on the size.
+  it("shows the sum when the item and a required option both have a price", () => {
+    const html = render({ ...plain, priceCents: 1999, groups: [sizes(1999, 1)] });
+    expect(html).toContain("Grande sai por R$ 39,98");
+    expect(html).toContain("deixe 0 no preço do item");
+    expect(html).not.toContain(e.groupsPriceHint);
+  });
+  it("does not warn about optional extras or free sizes", () => {
+    expect(render({ ...plain, groups: [sizes(500, 0)] })).not.toContain("sai por");
+    expect(render({ ...plain, groups: [sizes(0, 1)] })).not.toContain("sai por");
   });
   it("shows the groups editor", () => {
     expect(render(plain)).toContain(e.groupsTitle);

@@ -378,6 +378,7 @@ function SectionBlock({
                     onRemove={() => onItemRemove(item.id)}
                     onDone={() => setEditingId(null)}
                     lang={lang}
+                    country={country}
                     defaultGroupTitles={defaultGroupTitles}
                     restaurantId={restaurantId}
                     isPro={isPro}

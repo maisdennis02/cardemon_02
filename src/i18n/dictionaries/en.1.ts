@@ -412,6 +412,7 @@ export const en = {
         limitGroups: "Up to {n} groups per item",
         limitOptions: "Up to {n} options per group",
         groupsPriceHint: "You can put 0 here (not blank) and set the price on each size.",
+        groupsSumWarning: "As it stands, {option} costs {total}: {base} for the item + {extra} for the option. If {extra} is already the full price, put 0 in the item price.",
         groupsTagOne: "1 group",
         groupsTag: "{n} groups",
       },
