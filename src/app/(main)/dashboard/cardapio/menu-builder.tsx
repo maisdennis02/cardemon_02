@@ -7,6 +7,7 @@ import { useT } from "@/i18n/provider";
 import { localeForCountry, type Locale } from "@/i18n/config";
 import { capture } from "@/lib/posthog";
 import { RefusedSaveError, createAutosaver, type AutosaveStatus } from "@/lib/autosave";
+import { createPendingWork } from "@/lib/pending-work";
 import type { Menu, MenuTheme } from "@/lib/menu";
 import { saveMenuDraft, saveMenuVisual } from "../menu-actions";
 import { StepVisual } from "./step-visual";
@@ -113,6 +114,10 @@ export function MenuBuilder({
     saver.current?.push(next);
   }, []);
 
+  // A list typed into "Colar lista" and not confirmed: leaving the items step
+  // adds it instead of dropping it.
+  const [pendingItems] = useState(createPendingWork);
+
   useEffect(() => {
     capture("builder_step", { step });
   }, [step]);
@@ -159,6 +164,7 @@ export function MenuBuilder({
   async function goTo(next: BuilderStep) {
     if (next === step) return;
     if (step === "visual" && !(await saveVisual())) return;
+    pendingItems.run();
     setStep(next);
     window.scrollTo({ top: 0 });
   }
@@ -166,6 +172,7 @@ export function MenuBuilder({
   // Leaving the builder by a link: save the look and the pending items first.
   async function leaveTo(href: string) {
     if (!(await saveVisual())) return;
+    pendingItems.run();
     await saver.current?.flush();
     router.push(href);
   }
@@ -247,6 +254,7 @@ export function MenuBuilder({
             sectionSuggestions={sectionSuggestions}
             groupTitles={groupTitles}
             onLeaveToPhotos={() => void leaveTo("/dashboard/fotos")}
+            pending={pendingItems}
             conciergeUrl={conciergeUrl}
           />
         )}

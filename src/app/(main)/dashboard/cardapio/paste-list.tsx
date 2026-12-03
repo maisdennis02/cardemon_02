@@ -1,6 +1,6 @@
 "use client";
 
-import { useState } from "react";
+import { useEffect, useState } from "react";
 import { useT } from "@/i18n/provider";
 import { format } from "@/i18n/config";
 import { capture } from "@/lib/posthog";
@@ -8,6 +8,7 @@ import type { Menu } from "@/lib/menu";
 import { parsePastedList } from "@/lib/menu-parse";
 import { appendSections, newId } from "@/lib/menu-edit";
 import { MicButton } from "@/components/voice/mic-button";
+import type { PendingWork } from "@/lib/pending-work";
 
 // "Colar lista": a whole menu from a note or a chat, shown as sections and
 // items before anything is added.
@@ -16,8 +17,12 @@ export function PasteList({
   setMenu,
   onClose,
   lang,
+  pending,
 }: {
   lang: string;
+  // Where a list still in the box is registered, so the builder's Continue
+  // adds it instead of dropping it (src/lib/pending-work.ts).
+  pending?: PendingWork;
   menu: Menu;
   setMenu: (next: Menu) => void;
   onClose: () => void;
@@ -28,6 +33,20 @@ export function PasteList({
   const [dropped, setDropped] = useState(0);
   const preview = parsePastedList(text, newId);
   const count = preview.reduce((n, s) => n + s.items.length, 0);
+
+  useEffect(() => {
+    if (!pending) return;
+    pending.set(
+      count > 0
+        ? () => {
+            const result = appendSections(menu, parsePastedList(text, newId));
+            setMenu(result.menu);
+            capture("item_added", { via: "pasted_on_leave", count: count - result.dropped });
+          }
+        : null,
+    );
+    return () => pending.set(null);
+  }, [pending, count, menu, text, setMenu]);
 
   function confirm() {
     const result = appendSections(menu, parsePastedList(text, newId));
