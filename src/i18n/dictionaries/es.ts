@@ -410,6 +410,7 @@ const es: Dictionary = {
         limitGroups: "Hasta {n} grupos por ítem",
         limitOptions: "Hasta {n} opciones por grupo",
         groupsPriceHint: "Puedes dejar 0 (no en blanco) aquí y poner el valor en cada tamaño.",
+        groupsSumWarning: "Tal como está, {option} cuesta {total}: {base} del ítem + {extra} de la opción. Si {extra} ya es el precio completo, deja 0 en el precio del ítem.",
         groupsTagOne: "1 grupo",
         groupsTag: "{n} grupos",
       },

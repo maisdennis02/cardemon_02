@@ -410,6 +410,7 @@ const ptBR: Dictionary = {
         limitGroups: "Até {n} grupos por item",
         limitOptions: "Até {n} opções por grupo",
         groupsPriceHint: "Pode deixar 0 (não em branco) aqui e pôr o valor em cada tamanho.",
+        groupsSumWarning: "Do jeito que está, {option} sai por {total}: {base} do item + {extra} da opção. Se {extra} já é o preço cheio, deixe 0 no preço do item.",
         groupsTagOne: "1 grupo",
         groupsTag: "{n} grupos",
       },

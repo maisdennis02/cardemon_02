@@ -4,7 +4,7 @@ import Link from "next/link";
 import { useEffect, useRef, useState } from "react";
 import { useT } from "@/i18n/provider";
 import { format } from "@/i18n/config";
-import type { ItemPhoto, MenuItem, MenuSection, OptionGroup } from "@/lib/menu";
+import { formatPrice, type ItemPhoto, type MenuItem, type MenuSection, type OptionGroup } from "@/lib/menu";
 import { parsePrice } from "@/lib/menu-parse";
 import { PhotoError, uploadItemPhoto } from "@/lib/item-photo";
 import { FREE_PHOTO_LIMIT } from "@/lib/pricing";
@@ -33,6 +33,7 @@ export function ItemEditor({
   onRemove,
   onDone,
   lang,
+  country,
   defaultGroupTitles,
   restaurantId,
   isPro,
@@ -40,6 +41,8 @@ export function ItemEditor({
   otherItems,
 }: {
   lang: string;
+  // The menu's country, for the currency of the price-sum warning.
+  country?: string;
   // Titles for a new option group, in the menu's language.
   defaultGroupTitles?: GroupTitles;
   restaurantId: string;
@@ -65,7 +68,15 @@ export function ItemEditor({
   const [name, setName] = useState(item.name);
   const [price, setPrice] = useState(priceText(item.priceCents));
   const parsedPrice = parsePrice(price);
-  const paidRequired = (item.groups ?? []).some((g) => g.min >= 1 && g.options.some((o) => o.priceCents > 0));
+  // The first paid option of a required group: its price is ADDED to the
+  // item's. An owner on 2026-12-02 typed the full price in both places and
+  // the menu showed the double ("a partir de R$ 39,98" for a R$ 19,99 açaí).
+  const paidOption = (item.groups ?? [])
+    .filter((g) => g.min >= 1)
+    .flatMap((g) => g.options)
+    .find((o) => o.priceCents > 0);
+  const paidRequired = paidOption !== undefined;
+  const base = item.priceCents ?? 0;
   const mic = t.menu.order.mic;
   const changeName = (value: string) => {
     setName(value);
@@ -109,7 +120,18 @@ export function ItemEditor({
           <MicButton value="" onChange={changePrice} lang={lang} label={mic} />
         </span>
         {parsedPrice === "invalid" && <span className="text-xs font-normal text-red-600">{e.invalidPrice}</span>}
-        {paidRequired && <span className="text-xs font-normal text-gray-600">{e.groupsPriceHint}</span>}
+        {paidOption && base > 0 ? (
+          <span className="rounded-lg bg-amber-50 px-2 py-1.5 text-xs font-normal text-amber-800">
+            {format(e.groupsSumWarning, {
+              option: paidOption.name || e.optionNameLabel,
+              total: formatPrice(base + paidOption.priceCents, country),
+              base: formatPrice(base, country),
+              extra: formatPrice(paidOption.priceCents, country),
+            })}
+          </span>
+        ) : (
+          paidRequired && <span className="text-xs font-normal text-gray-600">{e.groupsPriceHint}</span>
+        )}
       </label>
         </div>
       </div>
