@@ -26,6 +26,7 @@ import {
 } from "@/lib/menu-edit";
 import { MicButton } from "@/components/voice/mic-button";
 import { speechLang } from "@/lib/speech";
+import type { PendingWork } from "@/lib/pending-work";
 import { ItemEditor } from "./item-editor";
 import type { GroupTitles } from "./option-groups-editor";
 import { PasteList } from "./paste-list";
@@ -56,7 +57,10 @@ export function StepItems({
   groupTitles,
   onLeaveToPhotos,
   conciergeUrl = null,
+  pending,
 }: {
+  // A pasted list not yet confirmed registers here (src/lib/pending-work.ts).
+  pending?: PendingWork;
   restaurantId: string;
   menu: Menu;
   setMenu: (next: Menu) => void;
@@ -153,7 +157,7 @@ export function StepItems({
         </p>
       )}
 
-      {pasting && <PasteList menu={menu} setMenu={setMenu} onClose={() => setPasting(false)} lang={lang} />}
+      {pasting && <PasteList menu={menu} setMenu={setMenu} onClose={() => setPasting(false)} lang={lang} pending={pending} />}
 
       {menu.sections.length === 0 && (
         <section className="card p-5">
