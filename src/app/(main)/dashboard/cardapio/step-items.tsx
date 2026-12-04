@@ -79,6 +79,9 @@ export function StepItems({
   const [editingId, setEditingId] = useState<string | null>(null);
   const [newSection, setNewSection] = useState<string | null>(null);
   const [pasting, setPasting] = useState(false);
+  // The last list added by "Colar lista". Undo is offered while the menu is
+  // still exactly what the list left: any edit after it makes a new menu.
+  const [pasted, setPasted] = useState<{ before: Menu; after: Menu; added: number } | null>(null);
   // The section whose add field should take the focus when it mounts: the
   // first item and a new section both swap in a field that wasn't there, and
   // dictating item after item must not need a tap on the screen.
@@ -157,7 +160,33 @@ export function StepItems({
         </p>
       )}
 
-      {pasting && <PasteList menu={menu} setMenu={setMenu} onClose={() => setPasting(false)} lang={lang} pending={pending} />}
+      {pasting && (
+        <PasteList
+          menu={menu}
+          setMenu={setMenu}
+          onClose={() => setPasting(false)}
+          onAdded={(before, after, added) => setPasted({ before, after, added })}
+          lang={lang}
+          pending={pending}
+        />
+      )}
+
+      {pasted && pasted.after === menu && (
+        <p className="flex items-center justify-between gap-3 rounded-lg bg-gray-100 px-3 py-2 text-sm text-gray-700">
+          {format(it.pasteAdded, { n: pasted.added })}
+          <button
+            type="button"
+            className="font-semibold underline"
+            onClick={() => {
+              setMenu(pasted.before);
+              setPasted(null);
+              capture("paste_undone", { count: pasted.added });
+            }}
+          >
+            {it.pasteUndo}
+          </button>
+        </p>
+      )}
 
       {menu.sections.length === 0 && (
         <section className="card p-5">
