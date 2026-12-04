@@ -131,6 +131,64 @@ describe("parsePastedList", () => {
     expect(sections[0].title).toHaveLength(60);
   });
 
+  // A list as a chat assistant writes it, pasted by an owner on 04/12/2026:
+  // the heading became three items, the bullets stayed in the names and the
+  // sizes of one item became its name.
+  const fromChat = [
+    "🍔 LANCHONETE R&M",
+    "SEU LANCHE FAVORITO ESTÁ AQUI!",
+    "Confira nosso cardápio e faça seu pedido!",
+    "",
+    "🥪 MISTOS",
+    "- Queijo com Presunto — R$ 5,00 | R$ 7,00 | R$ 10,00 | R$ 12,00",
+    "🍔 **HAMBÚRGUERES**",
+    "- Hambúrguer — R$ 6,00",
+    "• X-Burguer — R$ 8,00",
+    "* X-Tudo ........ 11,00",
+  ].join("\n");
+
+  it("drops the heading of the message when the list has prices", () => {
+    const sections = parsePastedList(fromChat, counter());
+    expect(sections.map((s) => s.title)).toEqual(["🥪 MISTOS", "🍔 HAMBÚRGUERES"]);
+  });
+
+  it("takes bullets, bold marks and dashes out of the names", () => {
+    const sections = parsePastedList(fromChat, counter());
+    expect(sections[1].items.map((i) => [i.name, i.priceCents])).toEqual([
+      ["Hambúrguer", 600],
+      ["X-Burguer", 800],
+      ["X-Tudo", 1100],
+    ]);
+  });
+
+  it("keeps several prices on a line as written, with no price on the item", () => {
+    const [mistos] = parsePastedList(fromChat, counter());
+    expect(mistos.items).toEqual([
+      {
+        id: expect.any(String),
+        name: "Queijo com Presunto",
+        priceCents: null,
+        description: "R$ 5,00 | R$ 7,00 | R$ 10,00 | R$ 12,00",
+      },
+    ]);
+  });
+
+  it("keeps priced items that come before the first title", () => {
+    const sections = parsePastedList("X-Burguer 20\nCoca 7\nBebidas\nSuco 5", counter());
+    expect(sections.map((s) => [s.title, s.items.length])).toEqual([
+      [null, 2],
+      ["Bebidas", 1],
+    ]);
+  });
+
+  it("does not read a quantity at the start of a line as a bullet", () => {
+    const [section] = parsePastedList("2 Coxinhas 10\n10 Esfihas 25,00", counter());
+    expect(section.items.map((i) => [i.name, i.priceCents])).toEqual([
+      ["2 Coxinhas", 1000],
+      ["10 Esfihas", 2500],
+    ]);
+  });
+
   it("gives every section and item a distinct id", () => {
     const sections = parsePastedList("Lanches\nX-Burguer 20\nBebidas\nCoca 7", counter());
     const ids = sections.flatMap((s) => [s.id, ...s.items.map((i) => i.id)]);
