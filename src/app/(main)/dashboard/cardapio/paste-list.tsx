@@ -16,6 +16,7 @@ export function PasteList({
   menu,
   setMenu,
   onClose,
+  onAdded,
   lang,
   pending,
 }: {
@@ -26,6 +27,8 @@ export function PasteList({
   menu: Menu;
   setMenu: (next: Menu) => void;
   onClose: () => void;
+  // The menu before and after a confirmed list, so the step can offer to undo it.
+  onAdded?: (before: Menu, after: Menu, added: number) => void;
 }) {
   const t = useT();
   const it = t.dashboard.builder.items;
@@ -52,6 +55,7 @@ export function PasteList({
     const result = appendSections(menu, parsePastedList(text, newId));
     setMenu(result.menu);
     capture("item_added", { via: "pasted", count: count - result.dropped });
+    onAdded?.(menu, result.menu, count - result.dropped);
     if (result.dropped > 0) {
       setDropped(result.dropped);
       setText("");

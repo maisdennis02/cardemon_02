@@ -48,8 +48,9 @@ async function authT() {
 
 export async function signup(_prev: ActionResult, formData: FormData): Promise<ActionResult> {
   const t = await authT();
+  // Phone keyboards leave a space after an autocompleted address.
   const parsed = signupSchema.safeParse({
-    email: formData.get("email"),
+    email: String(formData.get("email") ?? "").trim(),
     password: formData.get("password"),
     name: formData.get("name") || undefined,
   });
@@ -58,6 +59,8 @@ export async function signup(_prev: ActionResult, formData: FormData): Promise<A
     if (issue?.code === "too_small" && issue.path[0] === "password") {
       return { error: t.errors.passwordTooShort };
     }
+    // The form shows one message under three fields: say which one it is.
+    if (issue?.path[0] === "email") return { error: t.errors.invalidEmail };
     return { error: t.errors.invalidInput };
   }
 

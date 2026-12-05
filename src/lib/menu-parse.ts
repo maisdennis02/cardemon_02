@@ -24,7 +24,7 @@ function cents(whole: string, fraction: string | undefined): number {
 
 function cleanName(raw: string): string {
   return raw
-    .replace(/[\s\-–:…]+$/, "")
+    .replace(/[\s\-–—|:….]+$/, "")
     .trim()
     .slice(0, NAME_MAX);
 }
@@ -76,20 +76,52 @@ export function parseItemInput(
   return { name: name.slice(0, NAME_MAX), priceCents: price };
 }
 
+const DESCRIPTION_MAX = 200;
+// What a chat or a notes app puts in front of a line: "- ", "• ", "* ", "✅ ",
+// a markdown "## ". Never a digit: "2 Coxinhas 10" is an item.
+const BULLET = /^\s*(?:[-–—•·*▪●◦➤►✅✔☑]+|#{1,6})\s+/u;
+// A price written out in full: "R$ 5", "R$5,00", or a bare "5,00".
+const PRICE_TOKEN = /(?:^|\s)(?:r\$\s*\d{1,5}(?:[.,]\d{1,2})?|\d{1,5},\d{2})(?=$|[\s|/;,])/gi;
+
+type PastedLine = { name: string; priceCents: number | null; description?: string };
+
+// One pasted line. Lists come from WhatsApp and chat assistants, with bullets,
+// markdown bold and sizes on one line ("Misto — R$ 5,00 | R$ 7,00 | R$ 10,00").
+// Several prices on a line are sizes we cannot name, so the item comes without
+// a price and keeps the prices as written in its description (seen 04/12/2026:
+// the last price became the item's price and the others stayed in the name).
+function parsePastedLine(raw: string): PastedLine | null {
+  const text = raw.replace(/\*\*|__/g, "").replace(BULLET, "").replace(/\s+/g, " ").trim();
+  if (!text) return null;
+  const prices = [...text.matchAll(PRICE_TOKEN)];
+  if (prices.length >= 2) {
+    const start = prices[0].index ?? 0;
+    const name = cleanName(text.slice(0, start));
+    const description = text.slice(start).trim().slice(0, DESCRIPTION_MAX);
+    if (name) return { name, priceCents: null, description };
+  }
+  return parseItemLine(text);
+}
+
 // "Colar lista": one item per line. An unpriced line is a section title when
 // the next line has a price; otherwise it is an item still missing its price.
+// In a list that has prices, what comes before the first title is the heading
+// of the message (the restaurant's name, a greeting), not items.
 export function parsePastedList(text: string, newId: () => string): MenuSection[] {
-  const lines = text
+  const parsed = text
     .split(/\r?\n/)
-    .map(parseItemLine)
-    .filter((l): l is { name: string; priceCents: number | null } => l !== null);
+    .map(parsePastedLine)
+    .filter((l): l is PastedLine => l !== null);
+  const hasValue = (l: PastedLine | undefined) => !!l && (l.priceCents !== null || l.description !== undefined);
+  const firstTitle = parsed.findIndex((l, i) => !hasValue(l) && hasValue(parsed[i + 1]));
+  const headingOnly = firstTitle > 0 && parsed.slice(0, firstTitle).every((l) => !hasValue(l));
+  const lines = headingOnly ? parsed.slice(firstTitle) : parsed;
 
   const sections: MenuSection[] = [];
   let current: MenuSection | null = null;
 
   lines.forEach((line, i) => {
-    const next = lines[i + 1];
-    if (line.priceCents === null && next && next.priceCents !== null) {
+    if (!hasValue(line) && hasValue(lines[i + 1])) {
       current = { id: newId(), title: line.name.slice(0, TITLE_MAX), items: [] };
       sections.push(current);
       return;
@@ -98,7 +130,12 @@ export function parsePastedList(text: string, newId: () => string): MenuSection[
       current = { id: newId(), title: null, items: [] };
       sections.push(current);
     }
-    const item: MenuItem = { id: newId(), name: line.name, priceCents: line.priceCents };
+    const item: MenuItem = {
+      id: newId(),
+      name: line.name,
+      priceCents: line.priceCents,
+      ...(line.description && { description: line.description }),
+    };
     current.items.push(item);
   });
 
