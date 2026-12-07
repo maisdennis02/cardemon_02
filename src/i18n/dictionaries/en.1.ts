@@ -462,6 +462,16 @@ export const en = {
       errorTooLong: "The message is over {max} characters. Could you shorten it a bit?",
       errorGeneric: "We couldn't send it right now. Please try again in a moment.",
     },
+    originQuestion: {
+      title: "One quick question (optional)",
+      lead: "You found menulala through ChatGPT. What did you ask it? Your answer shows us who is looking for menulala.",
+      placeholder: "Write it however you remember it…",
+      submit: "Send",
+      sending: "Sending…",
+      skip: "Not now",
+      success: "Thank you. This helps a lot.",
+      errorEmpty: "Write your answer before sending, or tap \"Not now\".",
+    },
     dangerZone: {
       title: "Delete account",
       description:

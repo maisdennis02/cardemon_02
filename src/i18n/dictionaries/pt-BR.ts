@@ -460,6 +460,16 @@ const ptBR: Dictionary = {
       errorTooLong: "A mensagem passou de {max} caracteres. Dá pra resumir um pouco?",
       errorGeneric: "Não conseguimos enviar agora. Tente de novo em instantes.",
     },
+    originQuestion: {
+      title: "Uma pergunta rápida (opcional)",
+      lead: "Você chegou ao menulala pelo ChatGPT. O que você perguntou a ele? Sua resposta mostra para a gente quem está procurando o menulala.",
+      placeholder: "Pode escrever do jeito que lembrar…",
+      submit: "Enviar",
+      sending: "Enviando…",
+      skip: "Agora não",
+      success: "Obrigado. Isso ajuda muito.",
+      errorEmpty: "Escreva a resposta antes de enviar, ou toque em \"Agora não\".",
+    },
     dangerZone: {
       title: "Excluir conta",
       description:

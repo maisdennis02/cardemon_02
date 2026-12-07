@@ -14,6 +14,8 @@ import { DashboardTelemetry } from "./dashboard-telemetry";
 import { MenuHomeCard } from "./menu-home-card";
 import { NextStepCard } from "./next-step-card";
 import { FeedbackCard } from "./feedback-card";
+import { OriginQuestionCard } from "./origin-question-card";
+import { ORIGIN_PREFIX, cameFromChatgpt } from "@/lib/origin-question";
 
 export default async function DashboardPage({
   searchParams,
@@ -38,7 +40,7 @@ export default async function DashboardPage({
     }),
     prisma.user.findUnique({
       where: { id: session.user.id },
-      select: { proExpiresAt: true },
+      select: { proExpiresAt: true, acquisition: true },
     }),
   ]);
 
@@ -71,6 +73,16 @@ export default async function DashboardPage({
   const mode = content ? effectiveMode(content) : "photos";
 
   const userIsPro = isPro(user);
+
+  // One optional question for accounts ChatGPT sent us, until they answer or
+  // dismiss it. The lookup only runs for those accounts.
+  const askOrigin =
+    !!restaurant &&
+    cameFromChatgpt(user?.acquisition) &&
+    !(await prisma.feedback.findFirst({
+      where: { userId: session.user.id, message: { startsWith: ORIGIN_PREFIX } },
+      select: { id: true },
+    }));
 
   return (
     <div className="flex min-h-screen flex-col bg-gray-50/60">
@@ -123,6 +135,7 @@ export default async function DashboardPage({
               <MenuQrCard slug={restaurant.slug} name={restaurant.name} />
             )}
             <MenuStatsCard stats={stats} restaurant={restaurant} t={t} />
+            {askOrigin && <OriginQuestionCard />}
             <FeedbackCard />
           </div>
         )}

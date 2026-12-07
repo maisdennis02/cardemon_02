@@ -32,6 +32,7 @@ import { normalizeWhatsapp } from "@/lib/whatsapp";
 import { parseFeedbackMessage } from "@/lib/feedback";
 import { FEEDBACK_MAX_LENGTH } from "@/lib/feedback-limits";
 import { sendFeedbackEmail } from "@/lib/email";
+import { ORIGIN_PREFIX, ORIGIN_SKIPPED, cameFromChatgpt, originAnswerMessage } from "@/lib/origin-question";
 import { dashT, requireOwnedRestaurant, requireUserId } from "./guards";
 
 async function requireOwnedImage(userId: string, imageId: string) {
@@ -115,7 +116,7 @@ const reorderMenuImagesSchema = z.object({
 
 // whatsappNumber: the stored (normalized) number after a settings save, so the
 // form shows what diners' orders will actually be sent to.
-export type ActionState = { error?: string; ok?: boolean; whatsappNumber?: string | null };
+export type ActionState = { error?: string; ok?: boolean; skipped?: boolean; whatsappNumber?: string | null };
 
 const URL_COLUMN_TO_APP_ID: Record<DeliveryUrlColumn, DeliveryAppId> = DELIVERY_APP_IDS.reduce(
   (acc, id) => {
@@ -578,4 +579,78 @@ export async function sendFeedback(_p: ActionState, formData: FormData): Promise
   if (!sent) console.error("[feedback] e-mail not sent; message stored for the admin review");
 
   return { ok: true };
+}
+
+/**
+ * "O que você perguntou ao ChatGPT?" — the one-time question for accounts that
+ * arrived from ChatGPT (src/lib/origin-question.ts). An answer and "Agora não"
+ * both leave a Feedback row, already marked answered, so the card never comes
+ * back. Only an answer is e-mailed.
+ */
+export async function answerOriginQuestion(_p: ActionState, formData: FormData): Promise<ActionState> {
+  const userId = await requireUserId();
+  const t = await dashT();
+  const skipped = formData.get("intent") === "skip";
+
+  const parsed = skipped ? null : parseFeedbackMessage(formData.get("message"));
+  if (parsed && !parsed.ok) {
+    return {
+      error:
+        parsed.error === "too_long"
+          ? format(t.feedback.errorTooLong, { max: FEEDBACK_MAX_LENGTH })
+          : t.originQuestion.errorEmpty,
+    };
+  }
+
+  const locale = await getLocale();
+  const user = await prisma.user.findUnique({
+    where: { id: userId },
+    select: {
+      email: true,
+      acquisition: true,
+      restaurants: {
+        take: 1,
+        orderBy: { createdAt: "asc" },
+        select: { id: true, name: true, slug: true, menuMode: true, whatsappNumber: true, menuPublished: true },
+      },
+    },
+  });
+  if (!user || !cameFromChatgpt(user.acquisition)) return { error: t.feedback.errorGeneric };
+  const r = user.restaurants[0] ?? null;
+
+  // A second tab or a double tap: the first row already retired the card.
+  const already = await prisma.feedback.findFirst({
+    where: { userId, message: { startsWith: ORIGIN_PREFIX } },
+    select: { id: true },
+  });
+  if (already) return { ok: true, skipped };
+
+  const message = parsed && parsed.ok ? originAnswerMessage(parsed.message) : ORIGIN_SKIPPED;
+  await prisma.feedback.create({
+    data: { userId, restaurantId: r?.id ?? null, message, locale, answeredAt: new Date() },
+  });
+  track(skipped ? "origin_question_skipped" : "origin_question_answered").catch(() => {});
+
+  if (!skipped) {
+    const sent = await sendFeedbackEmail({
+      message,
+      fromEmail: user.email ?? "",
+      locale,
+      restaurant: r
+        ? {
+            name: r.name,
+            slug: r.slug,
+            menuMode: r.menuMode,
+            items: publishedItemCount(r.menuPublished),
+            hasWhatsapp: !!r.whatsappNumber,
+          }
+        : null,
+    }).catch((err: unknown) => {
+      console.error("[origin-question] e-mail failed:", err);
+      return false;
+    });
+    if (!sent) console.error("[origin-question] e-mail not sent; answer stored for the admin review");
+  }
+
+  return { ok: true, skipped };
 }
