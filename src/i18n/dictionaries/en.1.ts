@@ -463,7 +463,7 @@ export const en = {
       errorGeneric: "We couldn't send it right now. Please try again in a moment.",
     },
     originQuestion: {
-      title: "One quick question",
+      title: "One quick question (optional)",
       lead: "You found menulala through ChatGPT. What did you ask it? Your answer shows us who is looking for menulala.",
       placeholder: "Write it however you remember it…",
       submit: "Send",

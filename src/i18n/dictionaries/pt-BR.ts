@@ -461,7 +461,7 @@ const ptBR: Dictionary = {
       errorGeneric: "Não conseguimos enviar agora. Tente de novo em instantes.",
     },
     originQuestion: {
-      title: "Uma pergunta rápida",
+      title: "Uma pergunta rápida (opcional)",
       lead: "Você chegou ao menulala pelo ChatGPT. O que você perguntou a ele? Sua resposta mostra para a gente quem está procurando o menulala.",
       placeholder: "Pode escrever do jeito que lembrar…",
       submit: "Enviar",
