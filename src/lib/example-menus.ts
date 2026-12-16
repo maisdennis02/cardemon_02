@@ -21,7 +21,7 @@
 import type { Locale } from "@/i18n/config";
 import type { Menu, MenuTheme } from "@/lib/menu";
 import { LANDING_DEMO } from "@/lib/landing-demo";
-import { FULL_EXAMPLE_MENUS, VISIT_DEMO_MENU } from "@/lib/example-full-menus";
+import { ACAI_EXAMPLE_MENU, BURGER_EXAMPLE_MENU, FULL_EXAMPLE_MENUS, VISIT_DEMO_MENU } from "@/lib/example-full-menus";
 
 export type ExampleMenu = {
   slug: string;
@@ -87,6 +87,18 @@ export const EXAMPLE_MENUS: readonly ExampleMenu[] = [
     images: [],
     built: { menu: VISIT_DEMO_MENU.menu, theme: VISIT_DEMO_MENU.theme },
   },
+  // Not on the landing: the examples inside the Portuguese articles for one
+  // kind of business (src/app/(artigos)).
+  ...[ACAI_EXAMPLE_MENU, BURGER_EXAMPLE_MENU].map(
+    (m): ExampleMenu => ({
+      slug: m.slug,
+      name: m.name,
+      locale: "pt-BR",
+      country: "BR",
+      images: [],
+      built: { menu: m.menu, theme: m.theme },
+    }),
+  ),
 ];
 
 export function findExampleMenu(slug: string): ExampleMenu | undefined {

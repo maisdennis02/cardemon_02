@@ -136,6 +136,147 @@ export const VISIT_DEMO_MENU: { slug: string; name: string; menu: Menu; theme: M
   ]),
 };
 
+// One example per kind of business, for the Portuguese articles written for
+// that kind of business (src/app/(artigos), 2026-12-16): an açaí shop and a
+// burger place, each built the way that business sells — the açaí by cup
+// size with toppings as options, the burger with doneness and extras. Same
+// rules as the others: labelled, noindex, within the free plan. The slugs
+// were checked free in production (404) on 2026-12-16.
+export type NicheExampleMenu = { slug: string; name: string; menu: Menu; theme: MenuTheme };
+
+export const ACAI_EXAMPLE_MENU: NicheExampleMenu = {
+  slug: "acai-da-lagoa",
+  name: "Açaí da Lagoa",
+  theme: theme("acai-da-lagoa", "#5b2a86", "dots"),
+  menu: exampleMenu([
+    [
+      "Açaí no copo",
+      [
+        [
+          "Açaí tradicional",
+          1400,
+          "Açaí batido na hora. Escolha o tamanho e até 4 complementos grátis.",
+          [
+            group("tamanho", "Tamanho", 1, 1, [["300 ml", 0], ["500 ml", 600], ["700 ml", 1100]]),
+            group("gratis", "Complementos grátis", 0, 4, [
+              ["Granola", 0],
+              ["Banana", 0],
+              ["Leite em pó", 0],
+              ["Paçoca", 0],
+              ["Leite condensado", 0],
+              ["Confete", 0],
+            ]),
+            group("adicionais", "Adicionais", 0, 3, [["Morango", 300], ["Nutella", 500], ["Kiwi", 300]]),
+          ],
+        ],
+        [
+          "Açaí no copo da casa",
+          2400,
+          "500 ml em camadas: açaí, creme de ninho, morango e leite condensado.",
+        ],
+        ["Açaí zero açúcar", 1800, "Açaí puro, sem xarope, com banana e granola. 400 ml."],
+        ["Copo da criança", 1000, "200 ml de açaí com confete e leite condensado."],
+      ],
+    ],
+    [
+      "Tigelas e barcas",
+      [
+        ["Tigela de açaí", 2600, "500 ml de açaí com banana, morango, granola e mel."],
+        ["Barca para dois", 5900, "1 litro de açaí, frutas, creme de ninho, paçoca, granola e calda à escolha."],
+        [
+          "Barca família",
+          8900,
+          "2 litros de açaí com 6 complementos à escolha. Serve quatro pessoas.",
+          [group("calda", "Calda", 1, 1, [["Chocolate", 0], ["Morango", 0], ["Caramelo", 0]])],
+        ],
+      ],
+    ],
+    [
+      "Cremes e sorvetes",
+      [
+        ["Creme de cupuaçu", 1600, "Copo de 400 ml, com granola."],
+        ["Creme de ninho com morango", 1800, "Copo de 400 ml, com morango picado."],
+        [
+          "Sorvete na casquinha",
+          800,
+          "Duas bolas na casquinha crocante.",
+          [group("sabor", "Sabor", 1, 1, [["Creme", 0], ["Chocolate", 0], ["Flocos", 0]])],
+        ],
+      ],
+    ],
+    [
+      "Bebidas",
+      [
+        ["Vitamina de açaí", 1500, "Açaí batido com banana e leite. 500 ml."],
+        ["Água de coco", 800, "Coco verde gelado, aberto na hora."],
+        ["Refrigerante lata", 700, "350 ml."],
+        ["Água mineral", 400, "500 ml, com ou sem gás."],
+      ],
+    ],
+  ]),
+};
+
+export const BURGER_EXAMPLE_MENU: NicheExampleMenu = {
+  slug: "brasa-burger",
+  name: "Brasa Burger",
+  theme: { ...theme("brasa-burger", "#b45309", "paper"), style: "poster" },
+  menu: exampleMenu([
+    [
+      "Burgers",
+      [
+        [
+          "Brasa clássico",
+          2990,
+          "Pão brioche, blend de 160 g na brasa, queijo prato, alface, tomate e maionese da casa.",
+          [
+            group("ponto", "Ponto da carne", 1, 1, [["Ao ponto", 0], ["Bem passado", 0], ["Malpassado", 0]]),
+            group("tamanho", "Tamanho", 1, 1, [["Simples", 0], ["Duplo (2 × 160 g)", 1200]]),
+            group("extras", "Adicionais", 0, 3, [["Bacon", 400], ["Cheddar", 350], ["Ovo", 250], ["Cebola caramelizada", 300]]),
+          ],
+        ],
+        ["Cheddar bacon", 3490, "Blend de 160 g, cheddar cremoso, bacon crocante e cebola crispy."],
+        ["Smash duplo", 2790, "Dois smash de 90 g, queijo americano, picles e molho especial."],
+        ["Chicken crispy", 2690, "Sobrecoxa empanada, alface, tomate e maionese de ervas."],
+        ["Veggie", 2890, "Burger de grão-de-bico, queijo coalho, rúcula e tomate confit."],
+      ],
+    ],
+    [
+      "Combos",
+      [
+        [
+          "Combo Brasa",
+          4290,
+          "Brasa clássico, batata frita média e refrigerante lata.",
+          [group("refri", "Refrigerante", 1, 1, [["Coca-Cola", 0], ["Guaraná", 0], ["Coca-Cola Zero", 0]])],
+        ],
+        ["Combo smash", 3990, "Smash duplo, batata frita média e refrigerante lata."],
+      ],
+    ],
+    [
+      "Acompanhamentos",
+      [
+        ["Batata frita", 1690, "300 g, crocante, com sal e páprica."],
+        ["Batata cheddar e bacon", 2690, "300 g de batata com cheddar cremoso e bacon."],
+        ["Onion rings", 1990, "Anéis de cebola empanados, com molho barbecue."],
+      ],
+    ],
+    [
+      "Bebidas",
+      [
+        ["Refrigerante lata", 700, "350 ml."],
+        [
+          "Milkshake",
+          1890,
+          "Copo de 400 ml.",
+          [group("sabor", "Sabor", 1, 1, [["Chocolate", 0], ["Morango", 0], ["Ovomaltine", 0]])],
+        ],
+        ["Cerveja long neck", 1200, "355 ml, bem gelada."],
+        ["Água mineral", 400, "500 ml, com ou sem gás."],
+      ],
+    ],
+  ]),
+};
+
 export const FULL_EXAMPLE_MENUS: Record<Locale, { slug: string; menu: Menu; theme: MenuTheme }> = {
   "pt-BR": {
     slug: "seu-restaurante",
