@@ -33,6 +33,8 @@ async function main() {
         whatsappNumber: true,
         menuMode: true,
         createdAt: true,
+        menuDraft: true,
+        menuPublished: true,
         owner: { select: { email: true, name: true, createdAt: true } },
       },
     });
@@ -40,7 +42,14 @@ async function main() {
       console.error(`✗ no restaurant with slug ${slug}`);
       process.exit(1);
     }
-    console.log(JSON.stringify(r, null, 2));
+    // The admin endpoint counts published items only; a draft edited after
+    // publishing is invisible there (doceria-da-rafa, 09/12/2026).
+    const names = (raw: unknown) =>
+      ((raw as { sections?: { items?: { name: string }[] }[] } | null)?.sections ?? []).flatMap((s) =>
+        (s.items ?? []).map((i) => i.name),
+      );
+    const { menuDraft, menuPublished, ...rest } = r;
+    console.log(JSON.stringify({ ...rest, draftItems: names(menuDraft), publishedItems: names(menuPublished) }, null, 2));
   } finally {
     await prisma.$disconnect();
   }
