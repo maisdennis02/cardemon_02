@@ -47,6 +47,9 @@ export const PUBLIC_PAGES = [
 // date printed on the page ("Conferido em …"), which the page's test checks.
 export const PT_ONLY_PAGES = [
   { path: "/cardapio-digital-gratis", lastModified: "2026-11-29" },
+  { path: "/cardapio-digital-para-acaiteria", lastModified: "2026-12-16" },
+  { path: "/cardapio-digital-para-hamburgueria", lastModified: "2026-12-16" },
+  { path: "/pedidos-pelo-whatsapp-sem-comissao", lastModified: "2026-12-16" },
 ] as const;
 
 export function isPtOnlyPage(href: string): boolean {

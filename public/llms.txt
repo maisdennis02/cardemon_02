@@ -13,6 +13,9 @@
 - [Início (português)](https://menulala.com/pt-BR): o que é e como funciona, com perguntas frequentes
 - [Planos e preços](https://menulala.com/pt-BR/pricing): o que entra no grátis e no Pro
 - [Como escolher um cardápio digital grátis](https://menulala.com/cardapio-digital-gratis): o que conferir em qualquer opção (limite de itens e de pedidos, taxa por pedido, WhatsApp ou sistema, pagamento online, impressão, frete, preço do plano pago) e quando o menulala serve ou não
+- [Cardápio digital para açaíteria](https://menulala.com/cardapio-digital-para-acaiteria): tamanhos como escolha obrigatória, complementos grátis com limite, adicionais pagos, barcas; pedido no WhatsApp com o total
+- [Cardápio digital para hamburgueria](https://menulala.com/cardapio-digital-para-hamburgueria): ponto da carne, simples ou duplo, adicionais, combos com bebida, observação ("sem cebola"); pedido no WhatsApp com o total
+- [Pedidos pelo WhatsApp sem comissão](https://menulala.com/pedidos-pelo-whatsapp-sem-comissao): como fazer o cliente do aplicativo de delivery pedir direto no WhatsApp do restaurante
 - [Cardápio de exemplo](https://menulala.com/m/seu-restaurante): como o cliente vê
 - [English](https://menulala.com/) · [Español](https://menulala.com/es)
 
