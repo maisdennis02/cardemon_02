@@ -23,9 +23,15 @@ import { GUIDES } from "./guides";
 import * as acai from "./cardapio-digital-para-acaiteria/page";
 import * as burger from "./cardapio-digital-para-hamburgueria/page";
 import * as commission from "./pedidos-pelo-whatsapp-sem-comissao/page";
+import * as marmita from "./cardapio-digital-para-marmitaria/page";
+import * as pizza from "./cardapio-digital-para-pizzaria/page";
+import * as pdf from "./cardapio-em-pdf-ou-link/page";
 import { GUIDE as ACAI } from "./cardapio-digital-para-acaiteria/content";
 import { GUIDE as BURGER } from "./cardapio-digital-para-hamburgueria/content";
 import { GUIDE as COMMISSION } from "./pedidos-pelo-whatsapp-sem-comissao/content";
+import { GUIDE as MARMITA } from "./cardapio-digital-para-marmitaria/content";
+import { GUIDE as PIZZA } from "./cardapio-digital-para-pizzaria/content";
+import { GUIDE as PDF } from "./cardapio-em-pdf-ou-link/content";
 import { default as sitemap } from "../sitemap";
 
 const BASE = "https://menulala.com";
@@ -47,6 +53,9 @@ const CASES: [string, GuideContent, { default: () => React.ReactElement; metadat
   ["acaiteria", ACAI, acai],
   ["hamburgueria", BURGER, burger],
   ["sem comissão", COMMISSION, commission],
+  ["marmitaria", MARMITA, marmita],
+  ["pizzaria", PIZZA, pizza],
+  ["pdf ou link", PDF, pdf],
 ];
 
 async function render(page: { default: () => React.ReactElement }): Promise<string> {
@@ -112,6 +121,8 @@ describe.each(CASES)("guide %s", (_, guide, page) => {
 describe.each([
   ["acaiteria", ACAI],
   ["hamburgueria", BURGER],
+  ["marmitaria", MARMITA],
+  ["pizzaria", PIZZA],
 ])("the %s example", (_, guide) => {
   it("is a Portuguese example menu whose item count the page states", () => {
     const example = findExampleMenu(guide.example!.slug);
