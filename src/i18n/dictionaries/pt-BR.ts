@@ -555,6 +555,18 @@ const ptBR: Dictionary = {
       cardLine: "Aponte a câmera e veja o cardápio",
       cardOrder: "Peça pelo WhatsApp",
     },
+    googleMenu: {
+      title: "Coloque seu cardápio no Google",
+      lead: "Quem achar seu restaurante na Busca ou no Maps poderá abrir o cardápio direto da ficha.",
+      stepCopy: "Copie o link do seu cardápio.",
+      copy: "Copiar link",
+      stepOpen: "Abra a ficha do seu restaurante, com a conta Google que cuida dela.",
+      open: "Abrir minha ficha",
+      stepPaste: "Cole o link neste campo e toque em Salvar:",
+      path: "Editar perfil › Informações comerciais › Contato › Link do cardápio ou dos serviços",
+      note: "O Google revisa a mudança antes de mostrar, e os nomes dos botões podem variar. Ainda não tem ficha?",
+      create: "Criar no Google",
+    },
     stats: {
       title: "Visualizações do cardápio",
       lead: "Quantas vezes seu cardápio público foi aberto.",

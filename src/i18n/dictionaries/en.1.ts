@@ -557,6 +557,18 @@ export const en = {
       cardLine: "Point your camera to see the menu",
       cardOrder: "Order on WhatsApp",
     },
+    googleMenu: {
+      title: "Put your menu on Google",
+      lead: "People who find your restaurant on Search or Maps will be able to open the menu from your profile.",
+      stepCopy: "Copy your menu link.",
+      copy: "Copy link",
+      stepOpen: "Open your restaurant's profile, signed in to the Google account that manages it.",
+      open: "Open my profile",
+      stepPaste: "Paste the link in this field and tap Save:",
+      path: "Edit profile › Business information › Contact › Menu link",
+      note: "Google reviews the change before showing it, and button names may vary. No profile yet?",
+      create: "Create one on Google",
+    },
     stats: {
       title: "Menu views",
       lead: "How many times your public menu was opened.",
