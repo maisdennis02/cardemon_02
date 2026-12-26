@@ -1,0 +1,9 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 160 160">
+  <rect width="160" height="160" fill="#b91c1c"/>
+  <circle cx="80" cy="80" r="66" fill="none" stroke="#fef2f2" stroke-width="2"/>
+  <path d="M80 28l24 42H56z" fill="#fde68a"/>
+  <path d="M56 70h48" stroke="#fef2f2" stroke-width="5" stroke-linecap="round"/>
+  <g fill="#b91c1c"><circle cx="80" cy="46" r="4"/><circle cx="73" cy="59" r="3.5"/><circle cx="88" cy="60" r="3.5"/></g>
+  <text x="80" y="104" text-anchor="middle" font-family="Georgia, 'Times New Roman', serif" font-size="30" font-weight="700" fill="#fef2f2">FORNO</text>
+  <text x="80" y="124" text-anchor="middle" font-family="Georgia, 'Times New Roman', serif" font-size="9.5" letter-spacing="2.5" fill="#fef2f2">DO LARGO</text>
+</svg>

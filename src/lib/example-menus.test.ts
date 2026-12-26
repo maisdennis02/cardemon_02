@@ -39,6 +39,8 @@ describe("the example registry", () => {
       "quiosque-beira-mar",
       "acai-da-lagoa",
       "brasa-burger",
+      "panela-da-vila",
+      "forno-do-largo",
     ]);
     const photos = EXAMPLE_MENUS.filter((m) => !m.built);
     expect(photos.filter((m) => m.locale === "en")).toHaveLength(2);
@@ -47,13 +49,15 @@ describe("the example registry", () => {
     for (const locale of ["es", "en"]) {
       expect(EXAMPLE_MENUS.filter((m) => m.built && m.locale === locale)).toHaveLength(1);
     }
-    // Portuguese has four: the landing's example, the one for in-person
-    // visits, and the two inside the guides for one kind of business.
+    // Portuguese has six: the landing's example, the one for in-person
+    // visits, and the four inside the guides for one kind of business.
     expect(EXAMPLE_MENUS.filter((m) => m.built && m.locale === "pt-BR").map((m) => m.slug)).toEqual([
       "seu-restaurante",
       "quiosque-beira-mar",
       "acai-da-lagoa",
       "brasa-burger",
+      "panela-da-vila",
+      "forno-do-largo",
     ]);
   });
 

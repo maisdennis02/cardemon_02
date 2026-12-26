@@ -50,6 +50,9 @@ export const PT_ONLY_PAGES = [
   { path: "/cardapio-digital-para-acaiteria", lastModified: "2026-12-16" },
   { path: "/cardapio-digital-para-hamburgueria", lastModified: "2026-12-16" },
   { path: "/pedidos-pelo-whatsapp-sem-comissao", lastModified: "2026-12-16" },
+  { path: "/cardapio-digital-para-marmitaria", lastModified: "2026-12-17" },
+  { path: "/cardapio-digital-para-pizzaria", lastModified: "2026-12-17" },
+  { path: "/cardapio-em-pdf-ou-link", lastModified: "2026-12-17" },
 ] as const;
 
 export function isPtOnlyPage(href: string): boolean {

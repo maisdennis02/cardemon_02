@@ -277,6 +277,138 @@ export const BURGER_EXAMPLE_MENU: NicheExampleMenu = {
   ]),
 };
 
+// Second batch (2026-12-17): a lunch-box place and a pizzeria. Slugs checked
+// free in production (404) that day.
+export const MARMITA_EXAMPLE_MENU: NicheExampleMenu = {
+  slug: "panela-da-vila",
+  name: "Panela da Vila",
+  theme: theme("panela-da-vila", "#15803d", "paper"),
+  menu: exampleMenu([
+    [
+      "Marmitas",
+      [
+        [
+          "Marmita do dia",
+          1800,
+          "Arroz, feijão, a mistura e duas guarnições à sua escolha.",
+          [
+            group("tamanho", "Tamanho", 1, 1, [["Pequena (500 g)", 0], ["Média (750 g)", 400], ["Grande (1 kg)", 800]]),
+            group("mistura", "Mistura", 1, 1, [
+              ["Frango grelhado", 0],
+              ["Bife acebolado", 300],
+              ["Filé de peixe empanado", 400],
+              ["Linguiça toscana", 0],
+            ]),
+            group("guarnicoes", "Guarnições", 0, 2, [
+              ["Farofa", 0],
+              ["Salada", 0],
+              ["Purê de batata", 0],
+              ["Macarrão", 0],
+              ["Legumes refogados", 0],
+            ]),
+          ],
+        ],
+        ["Marmita fitness", 2400, "Arroz integral, frango grelhado, brócolis e cenoura. 500 g."],
+        ["Marmita kids", 1400, "Arroz, feijão, frango em tiras e purê. 350 g."],
+      ],
+    ],
+    [
+      "Pratos da semana",
+      [
+        ["Feijoada (quarta e sábado)", 2900, "Feijoada completa com arroz, couve, farofa, torresmo e laranja. 900 g."],
+        ["Strogonoff de frango (terça)", 2400, "Com arroz e batata palha. 750 g."],
+        ["Bife à parmegiana (quinta)", 2900, "Com arroz e fritas. 800 g."],
+        ["Peixe frito (sexta)", 2800, "Filé de tilápia com arroz, feijão e salada. 800 g."],
+      ],
+    ],
+    [
+      "Porções extras",
+      [
+        ["Ovo frito", 300, "Uma unidade."],
+        ["Porção de fritas", 1200, "300 g."],
+        ["Salada extra", 600, "Alface, tomate, cenoura e pepino."],
+      ],
+    ],
+    [
+      "Bebidas e sobremesa",
+      [
+        ["Suco natural", 800, "500 ml.", [group("sabor", "Sabor", 1, 1, [["Laranja", 0], ["Limão", 0], ["Maracujá", 0]])]],
+        ["Refrigerante lata", 600, "350 ml."],
+        ["Pudim", 700, "Fatia de pudim de leite."],
+      ],
+    ],
+  ]),
+};
+
+const PIZZA_FLAVORS: [string, number][] = [
+  ["Mussarela", 0],
+  ["Calabresa", 0],
+  ["Margherita", 0],
+  ["Frango com catupiry", 0],
+  ["Portuguesa", 0],
+  ["Quatro queijos", 600],
+  ["Camarão", 1200],
+];
+
+const pizzaSize = () => group("tamanho", "Tamanho", 1, 1, [["Média (6 fatias)", 0], ["Grande (8 fatias)", 1200]]);
+const pizzaCrust = () =>
+  group("borda", "Borda recheada", 0, 1, [["Catupiry", 800], ["Cheddar", 800], ["Chocolate", 900]]);
+
+export const PIZZA_EXAMPLE_MENU: NicheExampleMenu = {
+  slug: "forno-do-largo",
+  name: "Forno do Largo",
+  theme: { ...theme("forno-do-largo", "#b91c1c", "dots"), style: "poster" },
+  menu: exampleMenu([
+    [
+      "Pizzas salgadas",
+      [
+        ["Mussarela", 4200, "Molho de tomate, mussarela e orégano.", [pizzaSize(), pizzaCrust()]],
+        ["Calabresa", 4400, "Calabresa fatiada, cebola e azeitona.", [pizzaSize(), pizzaCrust()]],
+        ["Margherita", 4600, "Mussarela, tomate e manjericão fresco.", [pizzaSize(), pizzaCrust()]],
+        ["Frango com catupiry", 4800, "Frango desfiado temperado e catupiry.", [pizzaSize(), pizzaCrust()]],
+        ["Portuguesa", 4800, "Presunto, ovo, cebola, ervilha, mussarela e azeitona.", [pizzaSize(), pizzaCrust()]],
+        ["Quatro queijos", 5400, "Mussarela, provolone, parmesão e catupiry.", [pizzaSize(), pizzaCrust()]],
+        ["Camarão", 6000, "Camarão refogado, catupiry e mussarela.", [pizzaSize(), pizzaCrust()]],
+        [
+          "Meio a meio",
+          4800,
+          "Escolha os dois sabores. Quatro queijos e camarão têm acréscimo, mostrado no sabor.",
+          [
+            pizzaSize(),
+            group("metade1", "Primeira metade", 1, 1, PIZZA_FLAVORS),
+            group("metade2", "Segunda metade", 1, 1, PIZZA_FLAVORS),
+            pizzaCrust(),
+          ],
+        ],
+      ],
+    ],
+    [
+      "Pizzas doces",
+      [
+        ["Chocolate com morango", 4600, "Chocolate ao leite e morango fresco. Média, 6 fatias."],
+        ["Banana com canela", 4200, "Banana, açúcar, canela e leite condensado. Média, 6 fatias."],
+        ["Prestígio", 4600, "Chocolate e coco ralado. Média, 6 fatias."],
+      ],
+    ],
+    [
+      "Esfihas e entradas",
+      [
+        ["Pão de alho", 1600, "Seis unidades, com queijo."],
+        ["Esfiha aberta de carne", 600, "Unidade."],
+      ],
+    ],
+    [
+      "Bebidas",
+      [
+        ["Refrigerante 2 litros", 1400, "Coca-Cola ou Guaraná.", [group("refri", "Refrigerante", 1, 1, [["Coca-Cola", 0], ["Guaraná", 0]])]],
+        ["Refrigerante lata", 700, "350 ml."],
+        ["Cerveja long neck", 1200, "355 ml, bem gelada."],
+        ["Água mineral", 400, "500 ml, com ou sem gás."],
+      ],
+    ],
+  ]),
+};
+
 export const FULL_EXAMPLE_MENUS: Record<Locale, { slug: string; menu: Menu; theme: MenuTheme }> = {
   "pt-BR": {
     slug: "seu-restaurante",
