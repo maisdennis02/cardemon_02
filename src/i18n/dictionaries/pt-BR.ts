@@ -533,7 +533,7 @@ const ptBR: Dictionary = {
     },
     deliverySetup: {
       title: "Falta só uma coisa — seus apps de delivery",
-      body: "Vincule iFood, UberEats e outros para que os clientes peçam em um toque pelo cardápio.",
+      body: "Vincule iFood e Rappi para que os clientes peçam em um toque pelo cardápio.",
       cta: "Adicionar links de delivery",
     },
     qr: {
