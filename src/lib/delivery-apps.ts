@@ -119,7 +119,8 @@ export const SUPPORTED_COUNTRIES = [
 export type CountryCode = (typeof SUPPORTED_COUNTRIES)[number];
 
 export const COUNTRY_APPS: Record<CountryCode, DeliveryAppId[]> = {
-  BR: ["ifood", "rappi", "ubereats"],
+  // No Uber Eats: it stopped delivering for restaurants in Brazil in March 2022.
+  BR: ["ifood", "rappi"],
   US: ["doordash", "ubereats", "grubhub"],
   MX: ["rappi", "didifood", "ubereats"],
   AR: ["pedidosya", "rappi"],
