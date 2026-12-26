@@ -555,6 +555,18 @@ const es: Dictionary = {
       cardLine: "Apunta la cámara y mira el menú",
       cardOrder: "Pide por WhatsApp",
     },
+    googleMenu: {
+      title: "Pon tu menú en Google",
+      lead: "Quien encuentre tu restaurante en la Búsqueda o en Maps podrá abrir el menú desde tu ficha.",
+      stepCopy: "Copia el enlace de tu menú.",
+      copy: "Copiar enlace",
+      stepOpen: "Abre la ficha de tu restaurante con la cuenta de Google que la administra.",
+      open: "Abrir mi ficha",
+      stepPaste: "Pega el enlace en este campo y guarda:",
+      path: "Editar perfil › Información de la empresa › Contacto › Enlace del menú",
+      note: "Google revisa el cambio antes de mostrarlo, y los nombres de los botones pueden variar. ¿Aún no tienes ficha?",
+      create: "Crear en Google",
+    },
     stats: {
       title: "Vistas del menú",
       lead: "Cuántas veces se abrió tu menú público.",

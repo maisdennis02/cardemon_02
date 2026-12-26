@@ -5,6 +5,7 @@ import { prisma } from "@/lib/prisma";
 import { Logo } from "@/components/logo";
 import { OnboardingForm } from "./onboarding-form";
 import { MenuQrCard } from "./menu-qr-card";
+import { GoogleMenuCard } from "./google-menu-card";
 import { MenuStatsCard, loadMenuStats } from "./menu-stats-card";
 import { getDictionary, getLocale } from "@/i18n";
 import type { Dictionary } from "@/i18n";
@@ -134,6 +135,7 @@ export default async function DashboardPage({
             {hasMenu && (
               <MenuQrCard slug={restaurant.slug} name={restaurant.name} />
             )}
+            {hasMenu && <GoogleMenuCard slug={restaurant.slug} />}
             <MenuStatsCard stats={stats} restaurant={restaurant} t={t} />
             {askOrigin && <OriginQuestionCard />}
             <FeedbackCard />
