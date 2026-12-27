@@ -6,6 +6,7 @@
 import { z } from "zod";
 import { localeForCountry } from "@/i18n/config";
 import { SUPPORTED_COUNTRIES } from "@/lib/delivery-apps";
+import { fromPrice } from "@/lib/menu-options";
 import { FREE_ITEM_LIMIT } from "@/lib/pricing";
 
 // A photo of the item, uploaded by the owner as two squares: the card's
@@ -400,6 +401,20 @@ export function posterColors(color: string): { accent: string; name: string; onA
   };
 }
 
+// The price Google reads is the one the card shows: an item priced by size has
+// priceCents 0 and its real price in the required group. A "from" price goes as
+// lowPrice, and a zero is left out rather than announced as free.
+function offersLd(item: MenuItem, currency: string): Record<string, unknown> {
+  const { cents, from } = fromPrice(item);
+  if (!cents) return {};
+  const amount = (cents / 100).toFixed(2);
+  return {
+    offers: from
+      ? { "@type": "AggregateOffer", lowPrice: amount, priceCurrency: currency }
+      : { "@type": "Offer", price: amount, priceCurrency: currency },
+  };
+}
+
 // schema.org Menu for the restaurant's JSON-LD. Callers pass the visible menu
 // only, so Google never indexes items the page doesn't show.
 export function menuJsonLd(menu: Menu, country: string | null | undefined): Record<string, unknown> {
@@ -414,9 +429,7 @@ export function menuJsonLd(menu: Menu, country: string | null | undefined): Reco
         name: item.name,
         ...(item.description && { description: item.description }),
         ...(item.photo && { image: item.photo.full }),
-        ...(item.priceCents !== null && {
-          offers: { "@type": "Offer", price: (item.priceCents / 100).toFixed(2), priceCurrency: currency },
-        }),
+        ...offersLd(item, currency),
       })),
     })),
   };
