@@ -239,6 +239,37 @@ describe("menuJsonLd", () => {
     expect(ld.hasMenuSection[0].hasMenuItem[0]).not.toHaveProperty("offers");
   });
 
+  describe("items with option groups", () => {
+    const offers = (priceCents: number, min: number, prices: number[]) => {
+      const options = prices.map((cents, i) => ({ id: `o${i}`, name: `Opt ${i}`, priceCents: cents }));
+      const groups = [{ id: "g1", title: "Tamanho", min, max: 1, options }];
+      const ld = menuJsonLd(withFirstItem({ priceCents, groups }) as Menu, "BR") as {
+        hasMenuSection: { hasMenuItem: { offers?: unknown }[] }[];
+      };
+      return ld.hasMenuSection[0].hasMenuItem[0].offers;
+    };
+
+    it("gives the cheapest size as the low price when the price comes from the size", () => {
+      expect(offers(0, 1, [2990, 1990])).toEqual({
+        "@type": "AggregateOffer",
+        lowPrice: "19.90",
+        priceCurrency: "BRL",
+      });
+    });
+
+    it("gives one price when every required choice costs the same", () => {
+      expect(offers(0, 1, [1990, 1990])).toEqual({ "@type": "Offer", price: "19.90", priceCurrency: "BRL" });
+    });
+
+    it("ignores optional extras", () => {
+      expect(offers(1000, 0, [300])).toEqual({ "@type": "Offer", price: "10.00", priceCurrency: "BRL" });
+    });
+
+    it("never announces a zero price", () => {
+      expect(offers(0, 0, [300])).toBeUndefined();
+    });
+  });
+
   it("leaves out the name of an untitled section", () => {
     const menu = menuWith([1]);
     menu.sections[0].title = null;
