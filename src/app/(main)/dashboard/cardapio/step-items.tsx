@@ -1,7 +1,7 @@
 "use client";
 
 import Link from "next/link";
-import { useRef, useState, useSyncExternalStore } from "react";
+import { Fragment, useRef, useState, useSyncExternalStore } from "react";
 import { useT } from "@/i18n/provider";
 import { format, localeForCountry, type Locale } from "@/i18n/config";
 import { capture } from "@/lib/posthog";
@@ -82,6 +82,9 @@ export function StepItems({
   // The last list added by "Colar lista". Undo is offered while the menu is
   // still exactly what the list left: any edit after it makes a new menu.
   const [pasted, setPasted] = useState<{ before: Menu; after: Menu; added: number } | null>(null);
+  // The last section deleted, undone under the same rule. `index` is where it
+  // was, so the notice shows up under the owner's finger and not off screen.
+  const [removed, setRemoved] = useState<{ before: Menu; after: Menu; index: number } | null>(null);
   // The section whose add field should take the focus when it mounts: the
   // first item and a new section both swap in a field that wasn't there, and
   // dictating item after item must not need a tap on the screen.
@@ -121,6 +124,24 @@ export function StepItems({
       // No storage: hidden for this visit only.
     }
   }
+
+  function deleteSection(sectionId: string, index: number) {
+    const after = removeSection(menu, sectionId);
+    setMenu(after);
+    setRemoved({ before: menu, after, index });
+    capture("section_removed", { items: menu.sections[index].items.length });
+  }
+
+  function undoDeleteSection() {
+    if (!removed) return;
+    setMenu(removed.before);
+    setRemoved(null);
+    capture("section_remove_undone");
+  }
+
+  const removedNotice = removed && removed.after === menu && (
+    <SectionRemovedNotice before={removed.before} after={removed.after} index={removed.index} onUndo={undoDeleteSection} />
+  );
 
   function createSection(title: string) {
     const clean = title.trim().slice(0, 60);
@@ -217,35 +238,38 @@ export function StepItems({
       )}
 
       {menu.sections.map((section, index) => (
-        <SectionBlock
-          key={section.id}
-          section={section}
-          first={index === 0}
-          last={index === menu.sections.length - 1}
-          focusAdd={focusSectionId === section.id}
-          lang={lang}
-          country={country}
-          defaultGroupTitles={defaultGroupTitles}
-          visibleIds={visibleIds}
-          restaurantId={restaurantId}
-          isPro={isPro}
-          photoCount={photoCount}
-          editingId={editingId}
-          setEditingId={setEditingId}
-          sections={menu.sections}
-          onRename={(title) => setMenu(renameSection(menu, section.id, title))}
-          onMove={(dir) => setMenu(moveSection(menu, section.id, dir))}
-          onRemove={() => setMenu(removeSection(menu, section.id))}
-          onAdd={(item) => setMenu(addItem(menu, section.id, item))}
-          onItem={(itemId, patch) => setMenu(updateItem(menu, itemId, patch))}
-          onItemMove={(itemId, dir) => setMenu(moveItem(menu, itemId, dir))}
-          onItemMoveTo={(itemId, sectionId) => setMenu(moveItemToSection(menu, itemId, sectionId))}
-          onItemRemove={(itemId) => {
-            setMenu(removeItem(menu, itemId));
-            setEditingId(null);
-          }}
-        />
+        <Fragment key={section.id}>
+          {removed?.index === index && removedNotice}
+          <SectionBlock
+            section={section}
+            first={index === 0}
+            last={index === menu.sections.length - 1}
+            focusAdd={focusSectionId === section.id}
+            lang={lang}
+            country={country}
+            defaultGroupTitles={defaultGroupTitles}
+            visibleIds={visibleIds}
+            restaurantId={restaurantId}
+            isPro={isPro}
+            photoCount={photoCount}
+            editingId={editingId}
+            setEditingId={setEditingId}
+            sections={menu.sections}
+            onRename={(title) => setMenu(renameSection(menu, section.id, title))}
+            onMove={(dir) => setMenu(moveSection(menu, section.id, dir))}
+            onRemove={() => deleteSection(section.id, index)}
+            onAdd={(item) => setMenu(addItem(menu, section.id, item))}
+            onItem={(itemId, patch) => setMenu(updateItem(menu, itemId, patch))}
+            onItemMove={(itemId, dir) => setMenu(moveItem(menu, itemId, dir))}
+            onItemMoveTo={(itemId, sectionId) => setMenu(moveItemToSection(menu, itemId, sectionId))}
+            onItemRemove={(itemId) => {
+              setMenu(removeItem(menu, itemId));
+              setEditingId(null);
+            }}
+          />
+        </Fragment>
       ))}
+      {removed && removed.index >= menu.sections.length && removedNotice}
 
       {showSamples(menu, hiddenNow || hiddenStored) && (
         <SampleItems sample={sample} country={country} onAdopt={adopt} onHide={hideSamples} />
@@ -383,9 +407,6 @@ function SectionBlock({
         <IconButton label={it.moveDown} disabled={last} onClick={() => onMove(1)}>
           ↓
         </IconButton>
-        <IconButton label={it.removeSection} onClick={onRemove}>
-          ×
-        </IconButton>
       </div>
 
       {section.items.length > 0 && (
@@ -460,7 +481,50 @@ function SectionBlock({
       )}
 
       <AddItemField onAdd={onAdd} autoFocus={focusAdd} lang={lang} />
+
+      {/* Spelled out and at the foot of the card: as a "×" on top it read as
+          "close" while an item was open, and owners deleted sections with it.
+          A lone untitled section with items has nothing to delete. */}
+      {(sections.length > 1 || section.title !== null || section.items.length === 0) && (
+        <button
+          type="button"
+          className="min-h-11 self-start text-sm text-gray-500 underline hover:text-red-600"
+          onClick={onRemove}
+        >
+          {it.removeSection}
+        </button>
+      )}
     </section>
+  );
+}
+
+// Says where the items went: they join the neighbouring section, never vanish.
+export function SectionRemovedNotice({
+  before,
+  after,
+  index,
+  onUndo,
+}: {
+  before: Menu;
+  after: Menu;
+  index: number;
+  onUndo: () => void;
+}) {
+  const it = useT().dashboard.builder.items;
+  const hadItems = before.sections[index].items.length > 0;
+  const target = after.sections[Math.max(index - 1, 0)]?.title;
+  const text = !hadItems
+    ? it.sectionRemoved
+    : target
+      ? format(it.sectionRemovedInto, { target })
+      : it.sectionRemovedKept;
+  return (
+    <p role="status" className="flex items-center justify-between gap-3 rounded-lg bg-gray-100 px-3 py-2 text-sm text-gray-700">
+      {text}
+      <button type="button" className="min-h-11 shrink-0 font-semibold underline" onClick={onUndo}>
+        {it.pasteUndo}
+      </button>
+    </p>
   );
 }
 

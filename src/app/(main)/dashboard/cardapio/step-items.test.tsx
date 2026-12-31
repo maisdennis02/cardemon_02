@@ -3,7 +3,8 @@ import { describe, expect, it } from "vitest";
 import ptBR from "@/i18n/dictionaries/pt-BR";
 import { DictionaryProvider } from "@/i18n/provider";
 import type { Menu, OptionGroup } from "@/lib/menu";
-import { StepItems } from "./step-items";
+import { removeSection } from "@/lib/menu-edit";
+import { SectionRemovedNotice, StepItems } from "./step-items";
 
 const g = (id: string): OptionGroup => ({
   id, title: id, min: 0, max: 1, options: [{ id: `${id}o`, name: "A", priceCents: 0 }],
@@ -64,5 +65,40 @@ describe("StepItems concierge offer", () => {
 
   it("stays hidden when no concierge number is configured", () => {
     expect(render(empty, null)).not.toContain(ptBR.dashboard.builder.items.conciergeButton);
+  });
+});
+
+describe("StepItems deleting a section", () => {
+  const items = ptBR.dashboard.builder.items;
+  const section = (id: string, title: string | null, names: string[]) => ({
+    id, title, items: names.map((name) => ({ id: `${id}-${name}`, name, priceCents: 100 })),
+  });
+  const notice = (before: Menu, index: number) =>
+    renderToStaticMarkup(
+      <DictionaryProvider locale="pt-BR" dictionary={ptBR}>
+        <SectionRemovedNotice before={before} after={removeSection(before, before.sections[index].id)} index={index} onUndo={() => {}} />
+      </DictionaryProvider>,
+    );
+
+  it("spells the button out instead of a × that reads as close", () => {
+    const html = render({ v: 1, sections: [section("a", "Porções", ["x"]), section("b", "Carnes", ["y"])] });
+    expect(html.match(new RegExp(`>${items.removeSection}<`, "g"))).toHaveLength(2);
+    expect(html).not.toContain("×");
+  });
+
+  it("has nothing to delete on a lone untitled section with items", () => {
+    expect(render({ v: 1, sections: [section("a", null, ["x"])] })).not.toContain(items.removeSection);
+  });
+
+  it("names the section that received the items, and offers undo", () => {
+    const menu: Menu = { v: 1, sections: [section("a", "Porções", ["x"]), section("b", "Carnes", ["y"]), section("c", "Peixes", ["z"])] };
+    expect(notice(menu, 0)).toContain("foram para “Carnes”");
+    expect(notice(menu, 2)).toContain("foram para “Carnes”");
+    expect(notice(menu, 0)).toContain(items.pasteUndo);
+  });
+
+  it("does not claim items moved when none did", () => {
+    expect(notice({ v: 1, sections: [section("a", "Porções", []), section("b", "Carnes", ["y"])] }, 0)).toContain(`${items.sectionRemoved}<`);
+    expect(notice({ v: 1, sections: [section("a", "Porções", ["x"])] }, 0)).toContain(items.sectionRemovedKept);
   });
 });
